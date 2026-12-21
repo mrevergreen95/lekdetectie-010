@@ -71,14 +71,138 @@ const propertyOptions = [
   { value: 'Bedrijfspand', subtitle: 'Winkel, kantoor of bedrijfsruimte', icon: 'building' },
 ];
 
-const urgencyOptions = [
-  { value: 'Er stroomt of druppelt nu water', icon: 'alert', danger: true },
-  { value: 'Ik zie een vochtplek of schimmel', icon: 'eye', danger: false },
-  { value: 'Het gebeurt vooral bij regen', icon: 'waves', danger: false },
-  { value: 'Het gebeurt na gebruik van water', icon: 'droplet', danger: false },
-  { value: 'De CV-druk daalt', icon: 'gauge', danger: false },
-  { value: 'Ik heb vooral een rapport nodig', icon: 'file', danger: false },
-  { value: 'Anders of ik twijfel', icon: 'search', danger: false },
+type UrgencyOption = { value: string; icon: string; danger?: boolean };
+type UrgencyCategory = {
+  problemKey: string;
+  title: string;
+  description: string;
+  options: UrgencyOption[];
+};
+
+const urgencyCategories: UrgencyCategory[] = [
+  {
+    problemKey: 'Dak of zolder',
+    title: 'Wat merkt u bij het dak of de zolder?',
+    description: 'Kies de situatie die het beste bij uw dak- of zolderlekkage past.',
+    options: [
+      { value: 'Er stroomt of druppelt nu water door het dak', icon: 'alert', danger: true },
+      { value: 'Lekkage tijdens of vlak na regen of storm', icon: 'waves', danger: false },
+      { value: 'Vochtplek of kringen op het plafond of de schuine wand', icon: 'eye', danger: false },
+      { value: 'Lekkage rondom dakraam, dakkapel of schoorsteen', icon: 'home', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Badkamer of toilet',
+    title: 'Wat merkt u in de badkamer of het toilet?',
+    description: 'Kies de situatie die het beste bij uw badkamer- of toiletlekkage past.',
+    options: [
+      { value: 'Er stroomt of drupt nu actief water door de vloer of muur', icon: 'alert', danger: true },
+      { value: 'Lekkage of vochtplek zichtbaar bij de onderburen na douchen of baden', icon: 'droplet', danger: false },
+      { value: 'Vochtplek of loslatende kitnaden rond afvoer, douche of toilet', icon: 'wrench', danger: false },
+      { value: 'Lekkage blijft doorgaan, ook wanneer er geen water gebruikt wordt', icon: 'eye', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Kelder of kruipruimte',
+    title: 'Wat treft u aan in de kelder of kruipruimte?',
+    description: 'Kies de situatie die het beste bij uw kelder- of kruipruimteprobleem past.',
+    options: [
+      { value: 'Er staat een laag water in de kelder of kruipruimte', icon: 'alert', danger: true },
+      { value: 'Vochtige muren, optrekkend vocht of witte zoutuitslag', icon: 'eye', danger: false },
+      { value: 'Waterdruppels langs leidingdoorvoeren of kelderwanden', icon: 'droplet', danger: false },
+      { value: 'Muffe geur, stank of vermoeden van rioollekkage', icon: 'wind', danger: false },
+    ],
+  },
+  {
+    problemKey: 'CV-ketel of drukverlies',
+    title: 'Wat is er aan de hand met de verwarming of CV?',
+    description: 'Kies het probleem dat optreedt bij uw CV-installatie.',
+    options: [
+      { value: 'CV-ketel verliest wekelijks of dagelijks druk (steeds bijvullen)', icon: 'gauge', danger: false },
+      { value: 'Vloerverwarming wordt deels niet warm of er ontstaat een natte plek', icon: 'flame', danger: false },
+      { value: 'Zichtbare lekkage of druppels bij radiator of leidingkoppeling', icon: 'wrench', danger: false },
+      { value: 'Foutcode op de CV-ketel door vermoedelijk onzichtbaar leidinglek', icon: 'alert', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Vloer of vloerverwarming',
+    title: 'Wat merkt u aan de vloer?',
+    description: 'Kies wat u waarneemt aan uw vloer of vloerverwarmingssysteem.',
+    options: [
+      { value: 'Laminaat of parket trekt krom, of plinten zwellen op', icon: 'layers', danger: false },
+      { value: 'Onverklaarbaar warme of natte plek op de vloer', icon: 'thermometer', danger: false },
+      { value: 'Donkere vochtkringen in vloervoegen of gietvloer', icon: 'eye', danger: false },
+      { value: 'CV-druk zakt continu weg via de vloerleidingen', icon: 'gauge', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Muur',
+    title: 'Wat ziet u op de muur?',
+    description: 'Kies de situatie die het beste past bij de vochtplek op de muur.',
+    options: [
+      { value: 'Er stroomt of druppelt water langs de muur', icon: 'alert', danger: true },
+      { value: 'Vochtplek, kringen of loslatend stucwerk en behang', icon: 'eye', danger: false },
+      { value: 'Schimmelplekken of zwarte aanslag die steeds groter worden', icon: 'droplet', danger: false },
+      { value: 'Doorslaand vocht vanuit de buitengevel of spouwmuur', icon: 'home', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Plafond',
+    title: 'Wat ziet u op het plafond?',
+    description: 'Kies de situatie die het beste past bij de lekkage aan het plafond.',
+    options: [
+      { value: 'Er drupt nu actief water uit het plafond', icon: 'alert', danger: true },
+      { value: 'Bruine vochtkringen of blazen in het stucwerk', icon: 'eye', danger: false },
+      { value: 'Lekkage zit recht onder de badkamer of het dak', icon: 'home', danger: false },
+      { value: 'Vochtplek breidt zich langzaam uit zonder zichtbare waterdruppels', icon: 'droplet', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Keuken',
+    title: 'Wat merkt u in de keuken?',
+    description: 'Kies de situatie die het beste bij uw keukenlekkage past.',
+    options: [
+      { value: 'Er stroomt of drupt water onder het aanrecht of de spoelbak', icon: 'alert', danger: true },
+      { value: 'Vochtplek of lekkage bij de vaatwasser of kraanaansluiting', icon: 'wrench', danger: false },
+      { value: 'Vochtplek op de achterwand of muur achter keukenkastjes', icon: 'eye', danger: false },
+      { value: 'Lekkage trekt door naar de vloer, kruipruimte of buren', icon: 'droplet', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Slaapkamer',
+    title: 'Wat merkt u in de slaapkamer?',
+    description: 'Kies de situatie die het beste bij uw slaapkamerlekkage past.',
+    options: [
+      { value: 'Actieve waterdruppels vanaf het plafond of langs de ramen', icon: 'alert', danger: true },
+      { value: 'Vochtplek of schimmel op muur grenzend aan dak of buren', icon: 'eye', danger: false },
+      { value: 'Klamme lucht, muffe geur of optrekkend vocht', icon: 'wind', danger: false },
+      { value: 'Lekkage na hevige neerslag of condensatieprobleem', icon: 'waves', danger: false },
+    ],
+  },
+  {
+    problemKey: 'Woonkamer',
+    title: 'Wat merkt u in de woonkamer?',
+    description: 'Kies de situatie die het beste bij uw woonkamerlekkage past.',
+    options: [
+      { value: 'Er drupt water uit het plafond of langs de muren', icon: 'alert', danger: true },
+      { value: 'Vochtplek op plafond recht onder badkamer of bovenburen', icon: 'home', danger: false },
+      { value: 'Optrekkend vocht of kringen onderaan de wanden', icon: 'eye', danger: false },
+      { value: 'Vloer voelt klam of laminaat begint te bollen', icon: 'layers', danger: false },
+    ],
+  },
+  {
+    problemKey: 'default',
+    title: 'Wat merkt u op dit moment?',
+    description: 'Kies de situatie die het beste bij uw klacht past.',
+    options: [
+      { value: 'Er stroomt of druppelt nu water', icon: 'alert', danger: true },
+      { value: 'Ik zie een vochtplek of schimmel', icon: 'eye', danger: false },
+      { value: 'Onverklaarbaar hoog waterverbruik op de meter', icon: 'droplet', danger: false },
+      { value: 'Het gebeurt vooral bij regen of storm', icon: 'waves', danger: false },
+      { value: 'Ik heb vooral een rapport nodig voor de verzekering', icon: 'file', danger: false },
+      { value: 'Oorzaak is compleet onbekend of twijfel', icon: 'search', danger: false },
+    ],
+  },
 ];
 
 const durationOptions = ['Vandaag', 'Enkele dagen', 'Enkele weken', 'Langer dan een maand', 'Wisselend'];
@@ -238,29 +362,45 @@ const labelClass = 'text-sm font-semibold text-ink';
       </button>
     </section>
 
-    <!-- Stap 3: Urgentie -->
+        <!-- Stap 3: Urgentie -->
     <section class="hidden flex-col gap-3" data-step="urgentie">
       <div>
-        <h2 class="text-xl font-extrabold leading-tight text-ink">Wat merkt u op dit moment?</h2>
-        <p class="mt-1 text-sm text-ink-muted">Kies de situatie die het beste bij uw klacht past.</p>
+        <h2 class="text-xl font-extrabold leading-tight text-ink" data-urgency-heading>Wat merkt u op dit moment?</h2>
+        <p class="mt-1 text-sm text-ink-muted" data-urgency-subheading>Kies de situatie die het beste bij uw klacht past.</p>
       </div>
       <div class="hidden rounded-xl border border-accent/50 bg-accent/10 px-4 py-3 text-sm font-semibold leading-relaxed text-ink" data-huur-notice>
         Stem de opdracht en kosten vooraf af met uw verhuurder.
       </div>
-      <div class="flex flex-col gap-2.5" data-urgency-list>
-        {urgencyOptions.map((option) => (
-          <button type="button" class={optionClass} data-option data-field="urgentie" data-value={option.value}>
-            <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${option.danger ? 'bg-error-tint text-error' : 'bg-brand-tint text-brand-primary'}`}>
-              <Icon name={option.icon} class="h-5 w-5" />
-            </span>
-            <span class="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm font-bold text-ink">
-              {option.value}
-              {option.danger && (
-                <span class="rounded-full bg-error-tint px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-error">Actief lek</span>
-              )}
-            </span>
-            <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-primary" />
-          </button>
+      <div class="flex flex-col gap-2.5" data-urgency-containers>
+        {urgencyCategories.map((cat) => (
+          <div
+            class="hidden flex-col gap-2.5"
+            data-urgency-group={cat.problemKey}
+            data-urgency-title={cat.title}
+            data-urgency-desc={cat.description}
+          >
+            {cat.options.map((option) => (
+              <button
+                type="button"
+                class={optionClass}
+                data-option
+                data-field="urgentie"
+                data-value={option.value}
+                data-danger={option.danger ? 'true' : 'false'}
+              >
+                <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${option.danger ? 'bg-error-tint text-error' : 'bg-brand-tint text-brand-primary'}`}>
+                  <Icon name={option.icon} class="h-5 w-5" />
+                </span>
+                <span class="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm font-bold text-ink">
+                  {option.value}
+                  {option.danger && (
+                    <span class="rounded-full bg-error-tint px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-error">Actief lek</span>
+                  )}
+                </span>
+                <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-primary" />
+              </button>
+            ))}
+          </div>
         ))}
       </div>
       <button type="button" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gray-500 transition-colors hover:text-brand-primary" data-back>
@@ -580,17 +720,9 @@ const labelClass = 'text-sm font-semibold text-ink';
 
   const STEP_ORDER = ['probleem', 'pand', 'urgentie', 'contact'] as const;
 
-  const URGENCY_BASE = [
-    'Er stroomt of druppelt nu water',
-    'Ik zie een vochtplek of schimmel',
-    'Het gebeurt vooral bij regen',
-    'Het gebeurt na gebruik van water',
-    'De CV-druk daalt',
-    'Ik heb vooral een rapport nodig',
-    'Anders of ik twijfel',
-  ];
-
-  const ACTIVE_LEAK = 'Er stroomt of druppelt nu water';
+  const isUrgentLeak = (value: string | undefined): boolean => {
+    return Boolean(value && /stroomt|druppelt|drupt|actief|laag water/i.test(value));
+  };
 
   function setupLeadForm(root: HTMLElement) {
     const initialPreselect = root.dataset.preselect ?? '';
@@ -615,7 +747,9 @@ const labelClass = 'text-sm font-semibold text-ink';
     const submitButton = root.querySelector<HTMLButtonElement>('[data-submit]');
     const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]');
     const submitLoading = root.querySelector<HTMLElement>('[data-submit-loading]');
-    const urgencyList = root.querySelector<HTMLElement>('[data-urgency-list]');
+        const urgencyHeading = root.querySelector<HTMLElement>('[data-urgency-heading]');
+    const urgencySubheading = root.querySelector<HTMLElement>('[data-urgency-subheading]');
+    const urgencyGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-urgency-group]'));
     const huurNotice = root.querySelector<HTMLElement>('[data-huur-notice]');
     const preselectBanner = root.querySelector<HTMLElement>('[data-preselect-banner]');
     const activeLeakBlock = root.querySelector<HTMLElement>('[data-active-leak]');
@@ -641,34 +775,25 @@ const labelClass = 'text-sm font-semibold text-ink';
     let thumbUrl: string | null = null;
     let lastFile: File | null = null;
 
-    const reorderUrgency = () => {
-      if (!urgencyList) return;
-      const buttons = Array.from(urgencyList.children) as HTMLElement[];
-      const byValue = (value: string) => buttons.find((button) => button.dataset.value === value);
-      const seq = [...URGENCY_BASE];
-      const move = (value: string, to: number) => {
-        const from = seq.indexOf(value);
-        if (from === -1) return;
-        seq.splice(to, 0, ...seq.splice(from, 1));
-      };
-      if (answers.probleem === 'CV-ketel of drukverlies') {
-        move('De CV-druk daalt', 0);
-      } else if (answers.probleem === 'Dak of zolder') {
-        move('Het gebeurt vooral bij regen', 1);
-      } else if (answers.probleem === 'Badkamer of toilet' || answers.probleem === 'Keuken') {
-        move('Het gebeurt na gebruik van water', 1);
-      } else if (answers.probleem === 'Muur' || answers.probleem === 'Plafond') {
-        move('Ik zie een vochtplek of schimmel', 1);
-      } else if (answers.probleem === 'Vloer of vloerverwarming') {
-        move('Ik zie een vochtplek of schimmel', 1);
-        move('De CV-druk daalt', 2);
-      } else if (answers.probleem === 'Kelder of kruipruimte') {
-        move('Ik zie een vochtplek of schimmel', 1);
+    const updateUrgencyView = () => {
+      const targetProblem = answers.probleem || 'default';
+      let matchedGroup = urgencyGroups.find((g) => g.dataset.urgencyGroup === targetProblem);
+      if (!matchedGroup) {
+        matchedGroup = urgencyGroups.find((g) => g.dataset.urgencyGroup === 'default');
       }
-      seq.forEach((value) => {
-        const button = byValue(value);
-        if (button) urgencyList.appendChild(button);
+      urgencyGroups.forEach((group) => {
+        const isMatch = group === matchedGroup;
+        group.classList.toggle('hidden', !isMatch);
+        group.classList.toggle('flex', isMatch);
       });
+      if (matchedGroup) {
+        if (urgencyHeading && matchedGroup.dataset.urgencyTitle) {
+          urgencyHeading.textContent = matchedGroup.dataset.urgencyTitle;
+        }
+        if (urgencySubheading && matchedGroup.dataset.urgencyDesc) {
+          urgencySubheading.textContent = matchedGroup.dataset.urgencyDesc;
+        }
+      }
     };
 
     const scrollToForm = () => {
@@ -695,9 +820,9 @@ const labelClass = 'text-sm font-semibold text-ink';
       });
       if (stepLabel) stepLabel.textContent = `Stap ${current + 1} van ${order.length}`;
       if (name === 'probleem') highlightCurrentProblem();
-      if (name === 'urgentie') reorderUrgency();
+      if (name === 'urgentie') updateUrgencyView();
       if (name === 'contact') {
-        const isLeak = answers.urgentie === ACTIVE_LEAK;
+        const isLeak = isUrgentLeak(answers.urgentie);
         activeLeakBlock?.classList.toggle('hidden', !isLeak);
         updateSummary();
       }
@@ -705,7 +830,7 @@ const labelClass = 'text-sm font-semibold text-ink';
     };
 
     const updateSummary = () => {
-      const isLeak = answers.urgentie === ACTIVE_LEAK;
+      const isLeak = isUrgentLeak(answers.urgentie);
       activeLeakBlock?.classList.toggle('hidden', !isLeak);
     };
 
