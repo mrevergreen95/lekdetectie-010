@@ -1,0 +1,28 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { company } from '@/lib/data';
+---
+
+<Layout
+  title={`Algemene voorwaarden | ${company.name}`}
+  description={`De algemene voorwaarden van ${company.name} voor lekdetectie en het opstellen van rapporten.`}
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Juridisch</span>
+    <h1 class="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">Algemene voorwaarden</h1>
+    <div class="mt-10 text-base leading-relaxed text-ink-muted [&_a]:font-semibold [&_a]:text-brand-primary [&_a]:underline [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-snug [&_h2]:text-ink [&_p]:my-5">
+      <h2>Toepasselijkheid</h2>
+      <p>Deze voorwaarden gelden voor alle opdrachten van {company.name} voor lekdetectie en de bijbehorende rapportage.</p>
+      <h2>Tarief</h2>
+      <p>{company.priceText}. Eventuele extra werkzaamheden of reistijd worden vooraf met u besproken.</p>
+      <h2>Uitvoering</h2>
+      <p>Wij voeren het onderzoek niet-destructief uit. Wanneer voor het vinden van de lekkage toch een opening nodig is, vragen wij daar vooraf uw toestemming voor.</p>
+      <h2>Rapportage</h2>
+      <p>Het rapport bevat de bevindingen, meetresultaten en het advies op basis van de op dat moment beschikbare informatie. Wij kunnen niet garanderen dat een verzekeraar het rapport vergoedt.</p>
+      <h2>Aansprakelijkheid</h2>
+      <p>Onze aansprakelijkheid is beperkt tot het bedrag van de factuur van de betreffende opdracht.</p>
+      <h2>Contact</h2>
+      <p>{company.name}, {company.address}, {company.postalCode} {company.city}. E-mail {company.email}.</p>
+    </div>
+  </section>
+</Layout>

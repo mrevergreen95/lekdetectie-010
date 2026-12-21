@@ -1,0 +1,46 @@
+---
+import Icon from '@/components/Icon.astro';
+import { company, insuranceNote } from '@/lib/data';
+
+const inclusions = ['3 uur lekdetectie', 'Vochtmeting', 'Erkend verzekeringsrapport'];
+---
+
+<section class="bg-white py-20">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <span class="mb-4 inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">Verzekering</span>
+      <h2 class="text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Uw rapport wordt vaak volledig vergoed</h2>
+      <p class="mt-6 text-base leading-relaxed text-ink-muted">{insuranceNote}</p>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        Het erkende lekdetectierapport bevat de bevindingen, de meetresultaten en het advies. Dat is precies wat uw verzekeraar nodig heeft om de schade af te handelen.
+      </p>
+    </div>
+
+    <div class="relative overflow-hidden rounded-2xl bg-brand-primary p-8 text-white shadow-2xl sm:p-10">
+      <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-2xl" aria-hidden="true"></div>
+      <p class="relative text-sm font-bold uppercase tracking-wider text-accent">Vast tarief</p>
+      <p class="relative mt-2 flex items-baseline gap-2">
+        <span class="text-6xl font-extrabold">€395,-</span>
+        <span class="text-sm text-slate-300">excl. btw</span>
+      </p>
+      <ul class="relative mt-8 flex flex-col gap-3 border-t border-white/15 pt-6">
+        {inclusions.map((item) => (
+          <li class="flex items-center gap-3 text-sm font-semibold">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent">
+              <Icon name="check" class="h-3 w-3 text-brand-dark" />
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        class="relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-base font-bold text-brand-dark transition-all hover:-translate-y-0.5 hover:bg-accent-dark"
+        onclick={`window.location.href='${company.phoneLink}'`}
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        Bel direct: {company.phone}
+      </button>
+    </div>
+  </div>
+</section>

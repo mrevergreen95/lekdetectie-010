@@ -1,0 +1,102 @@
+---
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import { company, locations, services } from '@/lib/data';
+
+const half = Math.ceil(services.length / 2);
+const firstHalf = services.slice(0, half);
+const secondHalf = services.slice(half);
+const pageLinks = [
+  { href: '/over-ons', label: 'Over ons' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/review', label: 'Review geven' },
+  { href: '/privacy', label: 'Privacybeleid' },
+  { href: '/algemene-voorwaarden', label: 'Algemene voorwaarden' },
+];
+const year = new Date().getFullYear();
+const linkClass = 'text-sm text-slate-300 no-underline transition-colors hover:text-white';
+---
+
+<footer class="bg-brand-dark text-white">
+  <div class="mx-auto max-w-7xl px-6 pb-0 pt-16">
+    <div class="grid gap-12 gap-x-8 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+      <div class="flex flex-col gap-5">
+        <div class="inline-block w-fit rounded-lg bg-white p-2">
+          <Logo />
+        </div>
+        <p class="text-sm leading-relaxed text-slate-300">
+          Specialist in lekdetectie in Rotterdam en omgeving. Wij vinden de bron van uw lekkage zonder onnodig breekwerk.
+        </p>
+        <ul class="flex flex-col gap-3 text-sm text-slate-200">
+          <li class="flex items-center gap-3">
+            <Icon name="phone" class="h-4 w-4 shrink-0 text-accent" />
+            <a href={company.phoneLink} class="no-underline hover:text-white">{company.phone}</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon name="mail" class="h-4 w-4 shrink-0 text-accent" />
+            <button type="button" data-contact-message="true" class="text-left no-underline hover:text-white">{company.email}</button>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="mapPin" class="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+            <span>{company.address}, {company.postalCode} {company.city}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-white">Diensten</h3>
+        <ul class="flex flex-col gap-2.5">
+          {firstHalf.map((service) => (
+            <li><a href={`/diensten/${service.slug}`} class={linkClass}>{service.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-white">Meer diensten</h3>
+        <ul class="flex flex-col gap-2.5">
+          {secondHalf.map((service) => (
+            <li><a href={`/diensten/${service.slug}`} class={linkClass}>{service.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-white">Werkgebied</h3>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5">
+          {locations.map((location) => (
+            <li><a href={`/locaties/${location.slug}`} class={linkClass}>{location.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-white">Openingstijden</h3>
+        <table class="mb-6 w-full text-sm text-slate-300">
+          <tbody>
+            {company.openingHours.map((entry) => (
+              <tr>
+                <td class="py-1 pr-3">{entry.day}</td>
+                <td class="py-1 text-right text-slate-200">{entry.hours}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="flex flex-col gap-2.5">
+          {pageLinks.map((link) => (
+            <li><a href={link.href} class={linkClass}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/10 px-6 py-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+    <p>&copy; {year} {company.name}. Alle rechten voorbehouden.</p>
+    <div class="flex gap-5">
+      <a href="/privacy" class="no-underline hover:text-white">Privacy</a>
+      <a href="/algemene-voorwaarden" class="no-underline hover:text-white">Voorwaarden</a>
+    </div>
+  </div>
+</footer>

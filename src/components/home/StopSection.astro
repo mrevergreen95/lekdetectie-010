@@ -1,0 +1,24 @@
+<section class="bg-brand-dark py-20 text-white">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <span class="mb-4 inline-flex rounded-full bg-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">Stop!</span>
+      <h2 class="text-3xl font-extrabold leading-[1.2] sm:text-4xl">Voorkom onnodig breekwerk</h2>
+      <p class="mt-6 text-base leading-relaxed text-slate-300">
+        Aannemers breken vaak onnodig open, en dat kost duizenden euro's extra. Wij vinden de bron van het lek met infrarood, traceergas, ultrasone meting en endoscopie, zonder hak- en breekwerk.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-slate-300">
+        Zo weet u eerst waar het probleem zit, en pas daarna welke herstelling nodig is.
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
+      {['Infrarood', 'Traceergas', 'Ultrasoon', 'Endoscopie'].map((method) => (
+        <li class="flex items-center gap-4">
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"></span>
+          <span class="text-base font-bold text-white">{method}</span>
+          <span class="ml-auto text-sm text-slate-400">zonder breekwerk</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

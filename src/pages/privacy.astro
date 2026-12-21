@@ -1,0 +1,27 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { company } from '@/lib/data';
+---
+
+<Layout
+  title={`Privacyverklaring | ${company.name}`}
+  description={`Lees hoe ${company.name} omgaat met uw persoonsgegevens bij het aanvragen van lekdetectie.`}
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Juridisch</span>
+    <h1 class="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">Privacyverklaring</h1>
+    <div class="mt-10 text-base leading-relaxed text-ink-muted [&_a]:font-semibold [&_a]:text-brand-primary [&_a]:underline [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-snug [&_h2]:text-ink [&_p]:my-5">
+      <p>{company.name} verwerkt uw persoonsgegevens alleen om uw aanvraag te beantwoorden en de afgesproken dienst uit te voeren. Het gaat om uw naam, telefoonnummer, e-mailadres, adres en de informatie die u in het formulier invult.</p>
+      <h2>Welke gegevens verzamelen wij</h2>
+      <p>Wij verzamelen de gegevens die u zelf invult in een aanvraagformulier, via WhatsApp of per telefoon. Foto's die u meestuurt, gebruiken wij alleen om de situatie te beoordelen.</p>
+      <h2>Waarvoor gebruiken wij uw gegevens</h2>
+      <p>Om contact met u op te nemen, de inspectie in te plannen en het rapport op te stellen. Wij gebruiken uw gegevens niet voor geautomatiseerde besluitvorming en verkopen ze niet door.</p>
+      <h2>Bewaartermijn</h2>
+      <p>Wij bewaren uw gegevens niet langer dan nodig is voor de dienstverlening en de wettelijke administratieplicht.</p>
+      <h2>Uw rechten</h2>
+      <p>U kunt inzage, correctie of verwijdering van uw gegevens vragen. Stuur daarvoor een e-mail naar {company.email}.</p>
+      <h2>Contact</h2>
+      <p>{company.name}, {company.address}, {company.postalCode} {company.city}. Telefoon {company.phone}.</p>
+    </div>
+  </section>
+</Layout>

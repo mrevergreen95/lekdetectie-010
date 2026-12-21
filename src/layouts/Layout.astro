@@ -1,0 +1,120 @@
+---
+import '@/styles/globals.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ChatWidget from '@/components/ChatWidget.astro';
+import MobileCallBar from '@/components/MobileCallBar.astro';
+import WhatsAppModal from '@/components/WhatsAppModal.astro';
+import ContactMessageModal from '@/components/ContactMessageModal.astro';
+import { company, locations } from '@/lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  ogImage?: string;
+}
+
+const { title, description, keywords = 'lekdetectie Rotterdam, lekkage opsporen, lekkage zoeken Rotterdam, vochtmeting, erkend lekdetectierapport, waterlekkage Rotterdam', ogImage = '/images/hero-rotterdam.jpg' } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url).href;
+const absoluteOgImage = new URL(ogImage, company.domain).href;
+
+const englishDays: Record<string, string> = {
+  Maandag: 'Monday',
+  Dinsdag: 'Tuesday',
+  Woensdag: 'Wednesday',
+  Donderdag: 'Thursday',
+  Vrijdag: 'Friday',
+  Zaterdag: 'Saturday',
+  Zondag: 'Sunday',
+};
+
+const openingSpecs = company.openingHours
+  .filter((entry) => entry.hours !== 'Gesloten')
+  .map((entry) => {
+    const [opens, closes] = entry.hours.split(' - ');
+    return {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${englishDays[entry.day]}`,
+      opens,
+      closes,
+    };
+  });
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: company.name,
+  image: absoluteOgImage,
+  '@id': company.domain,
+  url: company.domain,
+  telephone: company.phone,
+  email: company.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address,
+    postalCode: company.postalCode,
+    addressLocality: company.city,
+    addressRegion: company.region,
+    addressCountry: company.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: company.geo.latitude,
+    longitude: company.geo.longitude,
+  },
+  areaServed: locations.map((location) => location.name),
+  openingHoursSpecification: openingSpecs,
+  ...(company.reviewUrl ? { sameAs: [company.reviewUrl] } : {}),
+};
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    <slot name="head" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppModal />
+    <ContactMessageModal />
+    <ChatWidget />
+    <MobileCallBar />
+  </body>
+</html>

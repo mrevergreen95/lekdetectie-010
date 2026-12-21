@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const values = [
+  { icon: 'search', title: 'Eerst meten, dan openen', text: 'We zoeken de bron met meetapparatuur voordat er iets wordt opengebroken.' },
+  { icon: 'shield', title: 'Eerlijk advies', text: 'U krijgt een helder rapport en een advies waar u zelf een keuze in maakt.' },
+  { icon: 'file', title: 'Bruikbaar rapport', text: 'Het erkende verzekeringsrapport is bedoeld voor uw verzekeraar en uw aannemer.' },
+];
+---
+
+<Layout
+  title={`Over ons | ${company.name}`}
+  description="Lees wie wij zijn en hoe wij werken. Lekdetectie in Rotterdam en omgeving, met een focus op niet-destructief onderzoek."
+>
+  <section class="bg-brand-tint/50 py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Over ons</span>
+      <h1 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-5xl">Lekdetectie die begint met meten</h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-muted">Wij zijn een team van lekdetectie-specialisten in Rotterdam. Ons uitgangspunt: eerst vinden waar het lek zit, dan pas beslissen wat er moet gebeuren.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {values.map((value) => (
+        <div class="rounded-2xl border border-ink/10 bg-white p-8 shadow-sm">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary"><Icon name={value.icon} class="h-6 w-6" /></span>
+          <h2 class="mt-5 text-xl font-bold text-ink">{value.title}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{value.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-brand-dark py-16 text-white">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <h2 class="text-2xl font-extrabold sm:text-3xl">Werkzaam in Rotterdam en omgeving</h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-300">Ons kantoor is gevestigd in {company.city}. Vanuit hier bedienen wij particuliere woningen, verhuurders en bedrijfspanden in heel Rijnmond.</p>
+      <a href="/contact" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-brand-dark transition-colors hover:bg-accent-dark">
+        Neem contact op
+        <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+</Layout>

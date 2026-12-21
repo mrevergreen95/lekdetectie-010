@@ -1,0 +1,56 @@
+---
+import Icon from '@/components/Icon.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { company } from '@/lib/data';
+
+const highlights = [
+  'Non-destructief: geen onnodig breekwerk',
+  'Infrarood, traceergas en ultrasone metingen',
+  'Erkend verzekeringsrapport',
+];
+---
+
+<section class="relative flex min-h-[760px] items-center justify-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="/images/hero-rotterdam.jpg" alt="Traditionele Nederlandse woningen in een rij, geschikt voor lekdetectie" class="h-full w-full object-cover" fetchpriority="high" />
+  </div>
+  <div class="absolute inset-0 bg-black/70"></div>
+
+  <div class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-accent"></span>
+        Lekdetectie in Rotterdam en omgeving
+      </span>
+
+      <h1 class="mb-6 font-extrabold leading-[1.15] text-white" style="font-size: clamp(32px, 5vw, 52px);">
+        Vind de lekkage.<br />
+        <span class="text-accent">Zonder onnodig breekwerk.</span>
+      </h1>
+
+      <p class="mb-8 max-w-lg text-lg leading-relaxed text-gray-300">
+        Wij sporen waterlekkages, gaslekken en warmteverlies op met niet-destructieve technieken. U weet precies waar het probleem zit, voordat er iets wordt opengebroken.
+      </p>
+
+      <ul class="mb-8 flex flex-col gap-3">
+        {highlights.map((item) => (
+          <li class="flex items-center gap-3 text-left">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent">
+              <Icon name="check" class="h-3 w-3 text-brand-dark" />
+            </span>
+            <span class="text-sm font-semibold text-white">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="inline-flex flex-col gap-1 rounded-xl border border-white/20 bg-white/10 px-5 py-4 text-left backdrop-blur-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Vast tarief</span>
+        <span class="text-sm font-semibold leading-relaxed text-white">{company.priceText}</span>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-[500px] lg:mx-0 lg:justify-self-end">
+      <LeadForm />
+    </div>
+  </div>
+</section>

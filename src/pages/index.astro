@@ -1,0 +1,302 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import Hero from '@/components/home/Hero.astro';
+import UspBar from '@/components/home/UspBar.astro';
+import StopSection from '@/components/home/StopSection.astro';
+import MethodsSection from '@/components/home/MethodsSection.astro';
+import InsuranceSection from '@/components/home/InsuranceSection.astro';
+import { getCollection } from 'astro:content';
+import { specializations, serviceCategories, services, locations, company } from '@/lib/data';
+
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const dateFormatter = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const servicesByCategory = serviceCategories.map((category) => ({
+  ...category,
+  items: services.filter((service) => service.category === category.slug),
+}));
+
+const PROJECT_BOUNDS = {
+  minLat: 51.6,
+  maxLat: 52.25,
+  minLng: 4.1,
+  maxLng: 4.9,
+};
+
+const projectPin = (lat: number, lng: number) => {
+  const left = 12 + ((lng - PROJECT_BOUNDS.minLng) / (PROJECT_BOUNDS.maxLng - PROJECT_BOUNDS.minLng)) * 76;
+  const top = 12 + (1 - (lat - PROJECT_BOUNDS.minLat) / (PROJECT_BOUNDS.maxLat - PROJECT_BOUNDS.minLat)) * 76;
+  return { left: Math.round(left * 10) / 10, top: Math.round(top * 10) / 10 };
+};
+
+const mapPins = [
+  {
+    slug: '__hq__',
+    name: company.city,
+    href: '/',
+    arrivalTime: '± 30 min',
+    ...projectPin(company.geo.latitude, company.geo.longitude),
+  },
+  ...locations.map((location) => ({
+    slug: location.slug,
+    name: location.name,
+    href: `/locaties/${location.slug}`,
+    arrivalTime: location.arrivalTime,
+    ...projectPin(location.lat, location.lng),
+  })),
+];
+---
+
+<Layout
+  title={`${company.name} | Lekdetectie zonder onnodig breekwerk`}
+  description="Non-destructieve lekdetectie in Rotterdam en omgeving. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport. Snel advies, duidelijke bevindingen."
+  keywords="lekdetectie rotterdam, lekkage opsporen, lekdetectie, vochtmeting, erkend lekdetectierapport, lekkage zonder breekwerk"
+>
+  <Hero />
+  <UspBar />
+
+  <StopSection />
+  <MethodsSection />
+  <InsuranceSection />
+
+  <section class="bg-brand-tint/50 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Specialisaties</span>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Waar we het vaakst voor worden ingeschakeld</h2>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {specializations.map((item) => (
+          <a
+            href={`/diensten/${item.slug}`}
+            class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/30 hover:shadow-lg"
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
+              <Icon name={item.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-ink">{item.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+            <span class="mt-auto flex items-center gap-1 pt-5 text-sm font-bold text-brand-primary">
+              Meer informatie
+              <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="diensten" class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Diensten</span>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Alle lekdetectie-diensten</h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">Van een natte kelder tot een lekkende dakgoot: kies de dienst die bij uw situatie past.</p>
+      </div>
+      <div class="mt-12 flex flex-col gap-12">
+        {servicesByCategory.map((category) => (
+          <div>
+            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold text-ink">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-tint text-brand-primary">
+                <Icon name={category.icon} class="h-4 w-4" />
+              </span>
+              {category.name}
+            </h3>
+            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {category.items.map((service) => (
+                <li>
+                  <a
+                    href={`/diensten/${service.slug}`}
+                    class="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-5 py-4 text-sm font-semibold text-ink transition-all hover:border-brand-primary/40 hover:bg-brand-tint/40"
+                  >
+                    {service.name}
+                    <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-primary" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="werkgebied" class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Werkgebied</span>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Actief in <span class="text-brand-primary">Rotterdam</span> en omgeving</h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij komen naar u toe in heel Rijnmond en daarbuiten. Kies uw plaats voor meer informatie.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+        <div class="flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-lg lg:col-span-5 lg:order-1 min-h-[460px]">
+          <div class="wg-local-map relative w-full flex-1 overflow-hidden" style="min-height: 400px;" data-wg-map>
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="wg-land" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#eef2f7" />
+                </linearGradient>
+                <pattern id="wg-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#e2e8f0" stroke-width="0.15" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="100" height="100" fill="url(#wg-land)" />
+              <rect x="0" y="0" width="100" height="100" fill="url(#wg-grid)" />
+              <polygon points="4,22 18,10 38,6 58,8 76,14 92,24 96,44 90,66 78,84 56,94 34,92 16,80 6,58" fill="#e8eef7" opacity="0.55" />
+              <polygon points="12,30 26,18 46,14 66,18 82,28 86,48 78,68 62,82 40,84 22,74 12,54" fill="#e2ebf5" opacity="0.7" />
+              <path d="M 2 62 C 18 56, 30 64, 46 60 S 74 50, 98 56" fill="none" stroke="#bfdbfe" stroke-width="2.4" opacity="0.7" />
+              <path d="M 20 2 C 26 20, 30 40, 44 52 S 68 72, 74 98" fill="none" stroke="#dbeafe" stroke-width="1.6" opacity="0.6" />
+              <path d="M 50 0 C 50 18, 48 36, 50 52" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6" />
+              <circle cx="50" cy="50" r="20" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.35" />
+              <circle cx="50" cy="50" r="34" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.25" />
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.18" />
+              <text x="88" y="8" text-anchor="end" font-size="3" font-weight="700" letter-spacing="0.5" fill="#94a3b8">REGIO ZUID-HOLLAND</text>
+            </svg>
+            <div class="absolute inset-0" data-wg-pins>
+              {mapPins.map((pin) => (
+                <a
+                  href={pin.href}
+                  class="wg-pin group absolute -translate-x-1/2 -translate-y-1/2"
+                  style={`left: ${pin.left}%; top: ${pin.top}%;`}
+                  data-map-pin={pin.slug}
+                  aria-label={`${pin.name}, ${pin.arrivalTime}`}
+                >
+                  {pin.slug === '__hq__' ? (
+                    <span class="relative flex h-4 w-4">
+                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-primary opacity-40"></span>
+                      <span class="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-brand-primary shadow-md"></span>
+                    </span>
+                  ) : (
+                    <span class="wg-dot block h-3 w-3 rounded-full border-2 border-white bg-brand-primary shadow transition-transform duration-200 group-hover:scale-150"></span>
+                  )}
+                  <span
+                    class={`wg-tag pointer-events-none absolute left-1/2 top-full z-10 mt-1 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow transition-all duration-150 ${
+                      pin.slug === '__hq__'
+                        ? 'bg-brand-dark text-white'
+                        : 'bg-white text-ink ring-1 ring-ink/10 group-hover:bg-brand-primary group-hover:text-white'
+                    }`}
+                  >
+                    {pin.name} · {pin.arrivalTime}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 border-t border-gray-100 bg-white px-5 py-4">
+            <span class="flex items-center gap-2 text-sm font-semibold text-ink">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-success"></span>
+              </span>
+              Direct inzetbaar in Rotterdam &amp; regio
+            </span>
+            <span class="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-primary">{locations.length + 1}+ plaatsen</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 lg:order-2">
+          <div class="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3">
+            <a
+              href="/"
+              data-loc-slug="__hq__"
+              class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-[#f8fafc] p-3.5 text-sm font-semibold text-ink no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md"
+            >
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm transition-colors group-hover:bg-brand-primary group-hover:text-white">
+                <Icon name="mapPin" class="h-4 w-4" />
+              </span>
+              <span class="min-w-0">
+                <span class="block truncate transition-colors group-hover:text-brand-primary">Rotterdam</span>
+                <span class="block text-[11px] font-bold text-brand-primary">Hoofdvestiging</span>
+              </span>
+            </a>
+            {locations.map((location) => (
+              <a
+                href={`/locaties/${location.slug}`}
+                data-loc-slug={location.slug}
+                class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-[#f8fafc] p-3.5 text-sm font-semibold text-ink no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md"
+              >
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm transition-colors group-hover:bg-brand-primary group-hover:text-white">
+                  <Icon name="mapPin" class="h-4 w-4" />
+                </span>
+                <span class="min-w-0 truncate transition-colors group-hover:text-brand-primary">{location.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {latestPosts.length > 0 && (
+    <section class="bg-brand-tint/50 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Blog</span>
+            <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Uit ons blog</h2>
+          </div>
+          <a href="/blog" class="flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-dark">
+            Alle artikelen
+            <Icon name="arrowRight" class="h-4 w-4" />
+          </a>
+        </div>
+        <ul class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {latestPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <time datetime={post.data.pubDate.toISOString()} class="text-xs font-semibold uppercase tracking-wider text-ink-muted">{dateFormatter.format(post.data.pubDate)}</time>
+                <h3 class="mt-3 text-lg font-bold leading-snug text-ink">{post.data.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink-muted">{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .wg-pin .wg-dot {
+    transition: transform 180ms ease;
+  }
+
+  .wg-pin.is-highlighted .wg-dot {
+    transform: scale(1.5);
+  }
+
+  .wg-pin.is-highlighted .wg-tag {
+    background: #0B2447;
+    color: #fff;
+  }
+</style>
+
+<script>
+  const pins = document.querySelectorAll<HTMLElement>('[data-map-pin]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-loc-slug]');
+
+  const setHighlight = (slug: string, on: boolean) => {
+    pins.forEach((pin) => {
+      if (pin.dataset.mapPin !== slug) return;
+      pin.style.zIndex = on ? '20' : '';
+      pin.classList.toggle('is-highlighted', on);
+    });
+  };
+
+  cards.forEach((card) => {
+    const slug = card.dataset.locSlug ?? '';
+    card.addEventListener('mouseenter', () => setHighlight(slug, true));
+    card.addEventListener('mouseleave', () => setHighlight(slug, false));
+  });
+
+  pins.forEach((pin) => {
+    const slug = pin.dataset.mapPin ?? '';
+    pin.addEventListener('mouseenter', () => setHighlight(slug, true));
+    pin.addEventListener('mouseleave', () => setHighlight(slug, false));
+  });
+</script>

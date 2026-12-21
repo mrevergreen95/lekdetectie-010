@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/Icon.astro';
+
+const usps = [
+  { icon: 'shield', title: '100% Schadevrij', text: 'Geen hak of breekwerk' },
+  { icon: 'zap', title: 'Binnen 24u', text: 'Snel ter plaatse' },
+  { icon: 'file', title: 'Erkend Rapport', text: 'Geaccepteerd door verzekeraars' },
+  { icon: 'microscope', title: 'Geavanceerde Tech', text: 'Professionele apparatuur' },
+];
+---
+
+<section class="relative z-10 bg-brand-primary text-white">
+  <ul class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:px-8 lg:py-7">
+    {usps.map((usp, index) => (
+      <li class:list={['group flex items-center gap-4 lg:justify-center lg:px-6', index > 0 && 'lg:border-l lg:border-white/15']}>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent transition-all duration-300 group-hover:scale-110 group-hover:bg-white/15">
+          <Icon name={usp.icon} class="h-5 w-5" />
+        </span>
+        <span class="flex flex-col">
+          <span class="text-sm font-bold leading-tight text-white">{usp.title}</span>
+          <span class="mt-1 text-sm leading-snug text-blue-100">{usp.text}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

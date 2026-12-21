@@ -1,0 +1,112 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const ratings = [1, 2, 3, 4, 5];
+---
+
+<Layout
+  title={`Beoordeel ons | ${company.name}`}
+  description={`Deel uw ervaring met ${company.name}. Uw feedback helpt ons om onze dienstverlening te verbeteren.`}
+>
+  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <div class="rounded-2xl border border-ink/10 bg-white p-8 text-center shadow-xl sm:p-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Uw mening</span>
+      <h1 class="mt-3 text-3xl font-extrabold text-ink">Hoe was uw ervaring?</h1>
+      <p class="mt-3 text-sm leading-relaxed text-ink-muted">Kies het aantal sterren. Uw feedback helpt ons om beter te worden.</p>
+
+      <div id="star-row" class="mt-8 flex justify-center gap-2" role="radiogroup" aria-label="Waardering" data-review-url={company.reviewUrl}>
+        {ratings.map((value) => (
+          <button
+            type="button"
+            data-rating={value}
+            role="radio"
+            aria-checked="false"
+            aria-label={`${value} sterren`}
+            class="star-btn rounded-lg p-2 text-ink/25 transition-all hover:scale-110 hover:text-accent"
+          >
+            <Icon name="star" class="h-9 w-9" />
+          </button>
+        ))}
+      </div>
+
+      <form id="review-form" class="mt-8 hidden flex-col gap-5 text-left" novalidate>
+        <label class="flex flex-col gap-2">
+          <span class="text-sm font-semibold text-ink">Wat kunnen we verbeteren?</span>
+          <textarea name="toelichting" rows="4" class="rounded-xl border border-ink/15 px-4 py-3 text-ink outline-none transition focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/15"></textarea>
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="text-sm font-semibold text-ink">E-mailadres (optioneel, voor reactie)</span>
+          <input name="email" type="email" class="rounded-xl border border-ink/15 px-4 py-3 text-ink outline-none transition focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/15" />
+        </label>
+        <p id="review-error" class="hidden rounded-xl bg-error-tint px-4 py-3 text-sm font-semibold text-error" role="alert"></p>
+        <button type="submit" id="review-submit" class="rounded-xl bg-brand-primary px-6 py-3.5 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-dark disabled:opacity-60">Verstuur feedback</button>
+      </form>
+
+      <div id="review-thanks" class="hidden py-6">
+        <h2 class="text-xl font-bold text-ink">Bedankt voor uw feedback</h2>
+        <p class="mt-2 text-sm text-ink-muted">Wij waarderen uw reactie.</p>
+        <a href="/" class="mt-6 inline-flex text-sm font-bold text-brand-primary hover:text-brand-dark">Terug naar de homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { sendLead, isValidEmail } from '@/lib/lead';
+
+    const reviewUrl = document.getElementById('star-row')?.dataset.reviewUrl ?? '';
+    const stars = Array.from(document.querySelectorAll<HTMLButtonElement>('.star-btn'));
+    const form = document.getElementById('review-form') as HTMLFormElement | null;
+    const errorBox = document.getElementById('review-error');
+    const submitButton = document.getElementById('review-submit') as HTMLButtonElement | null;
+    const thanks = document.getElementById('review-thanks');
+    let selected = 0;
+
+    const paint = (rating: number) => {
+      stars.forEach((star) => {
+        const value = Number(star.dataset.rating);
+        star.classList.toggle('text-accent', value <= rating);
+        star.classList.toggle('text-ink/25', value > rating);
+      });
+    };
+
+    stars.forEach((star) => {
+      star.addEventListener('click', () => {
+        selected = Number(star.dataset.rating);
+        stars.forEach((s) => s.setAttribute('aria-checked', String(Number(s.dataset.rating) === selected)));
+        paint(selected);
+        if (selected >= 4 && reviewUrl) {
+          window.location.href = reviewUrl;
+          return;
+        }
+        form?.classList.remove('hidden');
+        form?.classList.add('flex');
+      });
+    });
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form || !errorBox || !submitButton || !thanks) return;
+      const data = new FormData(form);
+      const toelichting = String(data.get('toelichting') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      if (email && !isValidEmail(email)) {
+        errorBox.textContent = 'Vul een geldig e-mailadres in of laat het veld leeg.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+      submitButton.disabled = true;
+      try {
+        await sendLead({ leadType: 'review', fields: { sterren: String(selected), toelichting, email } });
+        form.classList.add('hidden');
+        thanks.classList.remove('hidden');
+      } catch {
+        submitButton.disabled = false;
+        errorBox.textContent = 'Het versturen is mislukt. Probeer het opnieuw.';
+        errorBox.classList.remove('hidden');
+      }
+    });
+  </script>
+</Layout>

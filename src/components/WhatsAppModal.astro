@@ -1,0 +1,130 @@
+<div
+  class="fixed inset-0 z-[10000] hidden items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-sm"
+  data-wa-modal
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="wa-modal-title"
+>
+  <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+    <button
+      type="button"
+      class="absolute right-4 top-4 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-brand-primary"
+      aria-label="Venster sluiten"
+      data-wa-close
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <h2 id="wa-modal-title" class="pr-8 text-xl font-extrabold text-ink">Direct WhatsApp contact met de monteur</h2>
+    <p class="mt-2 text-sm leading-relaxed text-ink-muted">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
+
+    <form class="mt-6 flex flex-col gap-4" data-wa-form novalidate>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-sm font-semibold text-ink">Naam</span>
+        <input
+          type="text"
+          name="naam"
+          autocomplete="name"
+          required
+          autofocus
+          class="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-base text-gray-900 placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/10"
+          placeholder="Uw naam"
+        />
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="text-sm font-semibold text-ink">Telefoonnummer (06)</span>
+        <input
+          type="tel"
+          name="telefoon"
+          autocomplete="tel"
+          required
+          inputmode="tel"
+          class="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-base text-gray-900 placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/10"
+          placeholder="06 12345678"
+        />
+      </label>
+      <p class="hidden text-sm font-semibold text-error" data-wa-error role="alert">Vul uw naam en een geldig 06-nummer in.</p>
+      <button
+        type="submit"
+        class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-success px-5 py-3.5 text-base font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-green-700 hover:shadow-lg"
+      >
+        Start WhatsApp Gesprek
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { company } from '@/lib/data';
+  import { isValidDutchPhone, sendLead } from '@/lib/lead';
+  import { readStoredContact, writeStoredContact } from '@/lib/contact-storage';
+
+  const modal = document.querySelector<HTMLElement>('[data-wa-modal]');
+  const form = modal?.querySelector<HTMLFormElement>('[data-wa-form]');
+  const errorText = modal?.querySelector<HTMLElement>('[data-wa-error]');
+  const closeButton = modal?.querySelector<HTMLButtonElement>('[data-wa-close]');
+  let pendingWhatsAppUrl = company.whatsapp;
+
+  const openModal = (whatsAppUrl: string) => {
+    if (!modal || !form) return;
+    pendingWhatsAppUrl = whatsAppUrl;
+    const stored = readStoredContact();
+    const nameInput = form.elements.namedItem('naam') as HTMLInputElement;
+    const phoneInput = form.elements.namedItem('telefoon') as HTMLInputElement;
+    nameInput.value = stored.naam ?? '';
+    phoneInput.value = stored.telefoon ?? '';
+    errorText?.classList.add('hidden');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    window.setTimeout(() => nameInput.focus(), 50);
+  };
+
+  const closeModal = () => {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const trigger = target.closest<HTMLElement>('a[href*="wa.me"], .btn-whatsapp');
+    if (!trigger || trigger.hasAttribute('data-wa-direct')) return;
+    event.preventDefault();
+    const url = trigger.getAttribute('href') || trigger.dataset.waUrl || company.whatsapp;
+    openModal(url);
+  });
+
+  closeButton?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModal();
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const naam = (form.elements.namedItem('naam') as HTMLInputElement).value.trim();
+    const telefoon = (form.elements.namedItem('telefoon') as HTMLInputElement).value.trim();
+    const isValidMobile = /^(\+316|06)\d{8}$/.test(telefoon.replace(/[\s-]/g, ''));
+
+    if (!naam || !isValidDutchPhone(telefoon) || !isValidMobile) {
+      errorText?.classList.remove('hidden');
+      return;
+    }
+
+    writeStoredContact({ naam, telefoon });
+
+    sendLead({
+      leadType: 'whatsapp',
+      fields: {
+        naam,
+        telefoon,
+        telefoonnummer: telefoon,
+        omschrijving: `WhatsApp contact geopend vanaf pagina: ${window.location.pathname}`,
+      },
+    }).catch(() => undefined);
+
+    window.open(pendingWhatsAppUrl, '_blank', 'noopener');
+    closeModal();
+  });
+</script>

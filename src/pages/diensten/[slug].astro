@@ -1,0 +1,73 @@
+---
+import ServicePageLayout from '@/layouts/ServicePageLayout.astro';
+import Icon from '@/components/Icon.astro';
+import ContentSections from '@/components/ContentSections.astro';
+import { company, serviceCategories, services } from '@/lib/data';
+import { serviceContent } from '@/lib/content/services';
+
+const companyName = company.name;
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const category = serviceCategories.find((item) => item.slug === service.category);
+const content = serviceContent[service.slug];
+
+const steps = [
+  { title: 'Intake en beoordeling', text: 'We bespreken uw situatie en de symptomen die u ziet of ruikt, zodat we gericht kunnen beginnen.' },
+  { title: 'Niet-destructief onderzoek', text: 'Met infrarood, traceergas, ultrasone meting of endoscopie zoeken we de bron zonder onnodig open te breken.' },
+  { title: 'Rapport en advies', text: 'U ontvangt de bevindingen, de meetresultaten en een helder advies over de vervolgstap.' },
+];
+---
+
+<ServicePageLayout
+  title={`${service.name} in Rotterdam | ${companyName}`}
+  description={`${service.name} in Rotterdam en omgeving. Niet-destructief onderzoek, vast tarief van €395,- excl. btw en een erkend verzekeringsrapport.`}
+  eyebrow={category?.name ?? 'Diensten'}
+  h1={service.name}
+  intro={service.intro}
+  icon={service.icon}
+  breadcrumbs={[
+    { label: 'Diensten', href: '/#diensten' },
+    { label: service.name, href: `/diensten/${service.slug}` },
+  ]}
+  preselect={service.slug}
+  faqs={content.faqs}
+>
+  <section>
+    <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Zo pakken wij {service.name.toLowerCase()} aan</h2>
+    <ol class="mt-8 flex flex-col gap-6">
+      {steps.map((step, index) => (
+        <li class="flex gap-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-base font-extrabold text-white">{index + 1}</span>
+          <div>
+            <h3 class="text-lg font-bold text-ink">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <ContentSections sections={content.sections} />
+
+  <section class="rounded-2xl bg-brand-tint/60 p-8">
+    <div class="flex items-start gap-4">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-primary">
+        <Icon name="shield" class="h-5 w-5" />
+      </span>
+      <div>
+        <h2 class="text-xl font-bold text-ink">Waarom zonder breekwerk?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Elk gat in een wand of vloer kost tijd en geld, ook als het lek daar niet blijkt te zitten. Door eerst te meten, weet u vooraf waar het water vandaan komt. Pas daarna bepalen we samen of en waar herstel nodig is.
+        </p>
+        <a href={company.phoneLink} class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-dark">
+          Bel voor advies: {company.phone}
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</ServicePageLayout>
