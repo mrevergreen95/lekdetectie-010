@@ -4,21 +4,21 @@ import Icon from '@/components/Icon.astro';
 import { company } from '@/lib/data';
 
 const values = [
-  { icon: 'search', title: 'Eerst meten, dan openen', text: 'We zoeken de bron met meetapparatuur voordat er iets wordt opengebroken.' },
-  { icon: 'shield', title: 'Eerlijk advies', text: 'U krijgt een helder rapport en een advies waar u zelf een keuze in maakt.' },
-  { icon: 'file', title: 'Bruikbaar rapport', text: 'Het erkende verzekeringsrapport is bedoeld voor uw verzekeraar en uw aannemer.' },
+  { icon: 'search', title: 'Onderzoek vóór herstel', text: 'Wij stellen de bron vast met metingen, zodat een vakman pas opent nadat duidelijk is wat er stuk is.' },
+  { icon: 'users', title: 'Voor alle betrokkenen', text: 'Van bewoner tot VvE en vastgoedbeheerder: wij leggen bevindingen vast die iedere partij kan gebruiken.' },
+  { icon: 'file', title: 'Technisch rapport', text: 'Het erkende rapport bevat foto\u2019s, meetresultaten en advies, bruikbaar bij verzekeraar en herstelpartij.' },
 ];
 ---
 
 <Layout
-  title={`Over ons | ${company.name}`}
-  description="Lees wie wij zijn en hoe wij werken. Lekdetectie in Rotterdam en omgeving, met een focus op niet-destructief onderzoek."
+  title={`Over ons | Lekdetectie 010`}
+  description="Lekdetectie 010 onderzoekt lekkages in Rotterdam voor bewoners, VvE's en vastgoedbeheerders. Lees hoe wij werken en wat u van ons kunt verwachten."
 >
   <section class="bg-brand-tint/50 py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
       <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Over ons</span>
-      <h1 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-5xl">Lekdetectie die begint met meten</h1>
-      <p class="mt-5 text-lg leading-relaxed text-ink-muted">Wij zijn een team van lekdetectie-specialisten in Rotterdam. Ons uitgangspunt: eerst vinden waar het lek zit, dan pas beslissen wat er moet gebeuren.</p>
+      <h1 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-5xl">Lekdetectie 010: duidelijkheid over lekkages</h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-muted">Een lekkage raakt zelden maar één persoon. Bewoners, buren, VvE’s en beheerders willen allemaal hetzelfde weten: waar komt het water vandaan? Dat is precies de vraag waar wij elke dag mee aan het werk zijn.</p>
     </div>
   </section>
 
@@ -32,13 +32,18 @@ const values = [
         </div>
       ))}
     </div>
+
+    <div class="mx-auto mt-14 max-w-3xl text-base leading-relaxed text-ink-muted">
+      <p>Wij werken voor particuliere woningeigenaren en huurders, maar ook voor verenigingen van eigenaars, VvE-beheerders, vastgoedbeheerders, verhuurders en eigenaren van bedrijfspanden. Juist bij lekkages tussen appartementen is het belangrijk dat alle betrokkenen dezelfde technische onderbouwing krijgen. Ons rapport maakt mogelijk dat de badkamer van de ene woning en het plafond van de andere woning in hetzelfde onderzoek worden meegenomen.</p>
+      <p class="mt-4">Ons uitgangspunt is simpel: eerst meten, dan beslissen. Met infrarood, vochtmeting, drukonderzoek, traceergas en camera-onderzoek vinden wij de bron zonder onnodig breekwerk. Daarna ontvangt u een erkend rapport dat u kunt gebruiken bij uw verzekeraar, binnen de VvE en bij de uitvoerende herstelpartij.</p>
+    </div>
   </section>
 
   <section class="bg-brand-dark py-16 text-white">
     <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
-      <h2 class="text-2xl font-extrabold sm:text-3xl">Werkzaam in Rotterdam en omgeving</h2>
-      <p class="mt-4 text-base leading-relaxed text-slate-300">Ons kantoor is gevestigd in {company.city}. Vanuit hier bedienen wij particuliere woningen, verhuurders en bedrijfspanden in heel Rijnmond.</p>
-      <a href="/contact" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-brand-dark transition-colors hover:bg-accent-dark">
+      <h2 class="text-2xl font-extrabold sm:text-3xl">Gevestigd in Rotterdam, actief in heel Rijnmond</h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-300">Vanuit {company.postalCode} {company.city} bedienen wij particuliere woningen, appartementencomplexen, huurwoningen en bedrijfspanden in Rotterdam en de omliggende plaatsen.</p>
+      <a href="/contact" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-accent-dark">
         Neem contact op
         <Icon name="arrowRight" class="h-4 w-4" />
       </a>

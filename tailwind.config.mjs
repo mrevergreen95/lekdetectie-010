@@ -11,15 +11,15 @@ export default {
       },
       colors: {
         brand: {
-          primary: '#0B2447',
-          'primary-dark': '#081a35',
-          dark: '#040F1F',
-          deep: '#06172f',
-          tint: '#E8EEF7',
+          primary: '#302B69',
+          'primary-dark': '#221E52',
+          dark: '#151333',
+          deep: '#1C1944',
+          tint: '#F0EFFF',
         },
         ink: {
-          DEFAULT: '#0F172A',
-          muted: '#475569',
+          DEFAULT: '#1C2036',
+          muted: '#555E75',
         },
         success: { DEFAULT: '#16A34A', tint: '#DCFCE7' },
         warning: { DEFAULT: '#D97706', tint: '#FEF3C7' },
@@ -47,9 +47,10 @@ export default {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: '#FF7B00',
-          dark: '#E06A00',
-          tint: '#FFF1E3',
+          DEFAULT: '#5142C5',
+          dark: '#4031A5',
+          tint: '#F0EFFF',
+          light: '#C7C2FF',
           foreground: 'hsl(var(--accent-foreground))',
         },
         destructive: {
@@ -71,8 +72,8 @@ export default {
           to: { height: 'var(--radix-accordion-content-height)' },
         },
         'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
         },
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(12px)' },

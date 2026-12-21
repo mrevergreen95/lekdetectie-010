@@ -15,6 +15,9 @@ const { service } = Astro.props;
 const category = serviceCategories.find((item) => item.slug === service.category);
 const content = serviceContent[service.slug];
 
+const pageTitle = content.metaTitle ?? `${service.name} in Rotterdam | ${companyName}`;
+const pageDescription = content.metaDescription ?? `${service.name} in Rotterdam en omgeving. Niet-destructief onderzoek, vast tarief van €395,- excl. btw en een erkend verzekeringsrapport.`;
+
 const steps = [
   { title: 'Intake en beoordeling', text: 'We bespreken uw situatie en de symptomen die u ziet of ruikt, zodat we gericht kunnen beginnen.' },
   { title: 'Niet-destructief onderzoek', text: 'Met infrarood, traceergas, ultrasone meting of endoscopie zoeken we de bron zonder onnodig open te breken.' },
@@ -23,8 +26,8 @@ const steps = [
 ---
 
 <ServicePageLayout
-  title={`${service.name} in Rotterdam | ${companyName}`}
-  description={`${service.name} in Rotterdam en omgeving. Niet-destructief onderzoek, vast tarief van €395,- excl. btw en een erkend verzekeringsrapport.`}
+  title={pageTitle}
+  description={pageDescription}
   eyebrow={category?.name ?? 'Diensten'}
   h1={service.name}
   intro={service.intro}

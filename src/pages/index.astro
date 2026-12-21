@@ -32,28 +32,61 @@ const projectPin = (lat: number, lng: number) => {
   return { left: Math.round(left * 10) / 10, top: Math.round(top * 10) / 10 };
 };
 
-const mapPins = [
+const mapPins = locations.map((location) => ({
+  slug: location.slug,
+  name: location.name,
+  href: `/locaties/${location.slug}`,
+  arrivalTime: location.arrivalTime,
+  ...projectPin(location.lat, location.lng),
+}));
+
+const checklist = [
   {
-    slug: '__hq__',
-    name: company.city,
-    href: '/',
-    arrivalTime: '± 30 min',
-    ...projectPin(company.geo.latitude, company.geo.longitude),
+    id: 'bewoner',
+    title: 'Ik ben bewoner of woningeigenaar',
+    intro: 'De zichtbare schadeplek en de bron van het water liggen vaak ver uit elkaar. Wat u noteert voordat de specialist arriveert, maakt het onderzoek gerichter.',
+    href: '/diensten/muren-plafonds',
+    items: [
+      'Noteer waar de vochtplek zichtbaar is.',
+      'Noteer wanneer de schade voor het eerst opviel.',
+      'Verzamel foto’s van de ontwikkeling.',
+      'Beschrijf wanneer de plek groter wordt.',
+      'Controleer welke ruimtes toegankelijk zijn.',
+    ],
   },
-  ...locations.map((location) => ({
-    slug: location.slug,
-    name: location.name,
-    href: `/locaties/${location.slug}`,
-    arrivalTime: location.arrivalTime,
-    ...projectPin(location.lat, location.lng),
-  })),
+  {
+    id: 'vve',
+    title: 'Ik vertegenwoordig een VvE',
+    intro: 'Bij een lekkage die mogelijk uit een gemeenschappelijke leiding of een aangrenzende woning komt, bepaalt de voorbereiding hoe snel het onderzoek resultaat oplevert.',
+    href: '/diensten/waterleidingen',
+    items: [
+      'Inventariseer welke woningen betrokken zijn.',
+      'Verzamel eerdere meldingen van bewoners.',
+      'Stem de toegang tot de betrokken appartementen af.',
+      'Verzamel beschikbare leidingtekeningen.',
+      'Bepaal de contactpersoon voor de onderzoeksresultaten.',
+    ],
+  },
+  {
+    id: 'beheerder',
+    title: 'Ik beheer een huurwoning of bedrijfspand',
+    intro: 'Als beheerder wilt u weten wat er stuk is en wie dat kan herstellen. Goede vastlegging van de situatie maakt de overdracht naar de uitvoerende partij eenvoudig.',
+    href: '/diensten/technisch-hersteladvies',
+    items: [
+      'Noteer de gegevens van de contactpersoon op locatie.',
+      'Inventariseer welke ruimtes betrokken zijn.',
+      'Verzamel informatie over eerdere reparaties.',
+      'Noteer relevante installaties in de omgeving.',
+      'Stem de toegang tot technische ruimtes af.',
+    ],
+  },
 ];
 ---
 
 <Layout
-  title={`${company.name} | Lekdetectie zonder onnodig breekwerk`}
-  description="Non-destructieve lekdetectie in Rotterdam en omgeving. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport. Snel advies, duidelijke bevindingen."
-  keywords="lekdetectie rotterdam, lekkage opsporen, lekdetectie, vochtmeting, erkend lekdetectierapport, lekkage zonder breekwerk"
+  title="Lekdetectie Rotterdam | Lekkage Opsporen door Lekdetectie 010"
+  description="Een nat plafond, vocht in de muur of drukverlies? Lekdetectie 010 onderzoekt lekkages in Rotterdam voor bewoners, VvE's en vastgoedbeheerders."
+  keywords="lekdetectie rotterdam, lekkage opsporen rotterdam, lekdetectie 010, lekdetectiebedrijf rotterdam, waterlekkage opsporen rotterdam, lekonderzoek rotterdam, lekkagespecialist rotterdam, lekkage appartement, lekdetectie vve, lekkage bovenburen, lekkage huurwoning, lekdetectie vastgoedbeheer"
 >
   <Hero />
   <UspBar />
@@ -62,11 +95,11 @@ const mapPins = [
   <MethodsSection />
   <InsuranceSection />
 
-  <section class="bg-brand-tint/50 py-20">
+  <section id="specialisaties" class="bg-brand-tint/50 py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Specialisaties</span>
-        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Waar we het vaakst voor worden ingeschakeld</h2>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Van waterlekkage tot verborgen leidingproblemen</h2>
       </div>
       <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {specializations.map((item) => (
@@ -89,12 +122,70 @@ const mapPins = [
     </div>
   </section>
 
+  <section id="checklist" class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Lekkage tussen woningen</span>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Wie moet er bij het lekonderzoek zijn?</h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">Bij een lekkage in een appartement of verzamelgebouw kan de oorzaak zich in een andere ruimte bevinden dan de zichtbare waterschade. Met een goede voorbereiding kan de specialist gerichter onderzoek uitvoeren.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {checklist.map((group) => (
+          <div class="flex flex-col rounded-2xl border border-ink/10 bg-white shadow-sm">
+            <details class="group/panel flex flex-1 flex-col" data-checklist-panel={group.id}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left">
+                <h3 class="text-lg font-bold text-ink transition-colors group-hover/panel:text-brand-primary">{group.title}</h3>
+                <Icon name="chevronDown" class="h-5 w-5 shrink-0 text-brand-primary transition-transform duration-300 group-open/panel:rotate-180" />
+              </summary>
+              <div class="flex flex-1 flex-col px-6 pb-6">
+                <p class="text-sm leading-relaxed text-ink-muted">{group.intro}</p>
+                <p class="mt-4 text-xs font-bold uppercase tracking-wider text-ink-muted">Voortgang <span class="text-brand-primary" data-checklist-progress="0/5">0/5</span></p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-brand-tint">
+                  <div class="h-full rounded-full bg-brand-primary transition-all duration-300" data-checklist-bar style="width: 0%;"></div>
+                </div>
+                <ul class="mt-4 flex flex-col gap-2">
+                  {group.items.map((item, index) => (
+                    <li>
+                      <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-ink/10 px-3 py-2.5 text-sm text-ink transition-colors hover:bg-brand-tint/50">
+                        <input type="checkbox" data-checklist-input class="mt-0.5 h-4 w-4 shrink-0 accent-[#5142C5]" data-index={index} />
+                        <span>{item}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+                <a href={group.href} class="mt-5 inline-flex items-center gap-1 text-sm font-bold text-brand-primary transition-colors hover:text-brand-dark">
+                  Meer over dit onderzoek
+                  <Icon name="arrowRight" class="h-4 w-4" />
+                </a>
+              </div>
+            </details>
+          </div>
+        ))}
+      </div>
+
+      <div class="mx-auto mt-10 max-w-3xl rounded-2xl bg-brand-tint/60 p-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">Illustratief voorbeeld</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink">
+          Een bewoner ziet vochtkringen op het plafond van de slaapkamer. De badkamer van de bovenburen bevindt zich daar direct boven. Door beide ruimtes te onderzoeken kan de specialist verschillende mogelijke oorzaken beoordelen en de bevindingen documenteren.
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-ink">
+          De zichtbare schadeplek, de technische oorzaak en de verantwoordelijkheid zijn daarbij drie afzonderlijke vragen. Ons onderzoek geeft de technische onderbouwing waarop bewoners, VvE’s en beheerders hun vervolgstappen kunnen bouwen.
+        </p>
+        <a href="#woningcheck" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-dark">
+          Wijs de plek aan op de woning
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="diensten" class="bg-white py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Diensten</span>
         <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Alle lekdetectie-diensten</h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted">Van een natte kelder tot een lekkende dakgoot: kies de dienst die bij uw situatie past.</p>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">Van een vochtige kelder tot een lekkende dakgoot van een appartementencomplex: kies de dienst die bij uw situatie past.</p>
       </div>
       <div class="mt-12 flex flex-col gap-12">
         {servicesByCategory.map((category) => (
@@ -129,7 +220,7 @@ const mapPins = [
       <div class="mx-auto max-w-2xl text-center">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Werkgebied</span>
         <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Actief in <span class="text-brand-primary">Rotterdam</span> en omgeving</h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij komen naar u toe in heel Rijnmond en daarbuiten. Kies uw plaats voor meer informatie.</p>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij onderzoeken lekkages in heel Rijnmond en de omliggende steden. Kies uw plaats voor meer informatie over de aanpak daar.</p>
       </div>
 
       <div class="mt-12 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
@@ -152,9 +243,9 @@ const mapPins = [
               <path d="M 2 62 C 18 56, 30 64, 46 60 S 74 50, 98 56" fill="none" stroke="#bfdbfe" stroke-width="2.4" opacity="0.7" />
               <path d="M 20 2 C 26 20, 30 40, 44 52 S 68 72, 74 98" fill="none" stroke="#dbeafe" stroke-width="1.6" opacity="0.6" />
               <path d="M 50 0 C 50 18, 48 36, 50 52" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6" />
-              <circle cx="50" cy="50" r="20" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.35" />
-              <circle cx="50" cy="50" r="34" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.25" />
-              <circle cx="50" cy="50" r="46" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.18" />
+              <circle cx="50" cy="50" r="20" fill="none" stroke="#302B69" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.35" />
+              <circle cx="50" cy="50" r="34" fill="none" stroke="#302B69" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.25" />
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#302B69" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.18" />
               <text x="88" y="8" text-anchor="end" font-size="3" font-weight="700" letter-spacing="0.5" fill="#94a3b8">REGIO ZUID-HOLLAND</text>
             </svg>
             <div class="absolute inset-0" data-wg-pins>
@@ -166,21 +257,8 @@ const mapPins = [
                   data-map-pin={pin.slug}
                   aria-label={`${pin.name}, ${pin.arrivalTime}`}
                 >
-                  {pin.slug === '__hq__' ? (
-                    <span class="relative flex h-4 w-4">
-                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-primary opacity-40"></span>
-                      <span class="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-brand-primary shadow-md"></span>
-                    </span>
-                  ) : (
-                    <span class="wg-dot block h-3 w-3 rounded-full border-2 border-white bg-brand-primary shadow transition-transform duration-200 group-hover:scale-150"></span>
-                  )}
-                  <span
-                    class={`wg-tag pointer-events-none absolute left-1/2 top-full z-10 mt-1 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow transition-all duration-150 ${
-                      pin.slug === '__hq__'
-                        ? 'bg-brand-dark text-white'
-                        : 'bg-white text-ink ring-1 ring-ink/10 group-hover:bg-brand-primary group-hover:text-white'
-                    }`}
-                  >
+                  <span class="wg-dot block h-3 w-3 rounded-full border-2 border-white bg-brand-primary shadow transition-transform duration-200 group-hover:scale-150"></span>
+                  <span class="wg-tag pointer-events-none absolute left-1/2 top-full z-10 mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink shadow ring-1 ring-ink/10 transition-all duration-150 group-hover:bg-brand-primary group-hover:text-white">
                     {pin.name} · {pin.arrivalTime}
                   </span>
                 </a>
@@ -193,27 +271,14 @@ const mapPins = [
                 <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60"></span>
                 <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-success"></span>
               </span>
-              Direct inzetbaar in Rotterdam &amp; regio
+              Overzicht van ons werkgebied
             </span>
-            <span class="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-primary">{locations.length + 1}+ plaatsen</span>
+            <span class="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-primary">{locations.length} plaatsen</span>
           </div>
         </div>
 
         <div class="lg:col-span-7 lg:order-2">
           <div class="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3">
-            <a
-              href="/"
-              data-loc-slug="__hq__"
-              class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-[#f8fafc] p-3.5 text-sm font-semibold text-ink no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md"
-            >
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                <Icon name="mapPin" class="h-4 w-4" />
-              </span>
-              <span class="min-w-0">
-                <span class="block truncate transition-colors group-hover:text-brand-primary">Rotterdam</span>
-                <span class="block text-[11px] font-bold text-brand-primary">Hoofdvestiging</span>
-              </span>
-            </a>
             {locations.map((location) => (
               <a
                 href={`/locaties/${location.slug}`}
@@ -271,7 +336,7 @@ const mapPins = [
   }
 
   .wg-pin.is-highlighted .wg-tag {
-    background: #0B2447;
+    background: #302B69;
     color: #fff;
   }
 </style>
@@ -298,5 +363,17 @@ const mapPins = [
     const slug = pin.dataset.mapPin ?? '';
     pin.addEventListener('mouseenter', () => setHighlight(slug, true));
     pin.addEventListener('mouseleave', () => setHighlight(slug, false));
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-checklist-panel]').forEach((panel) => {
+    const inputs = Array.from(panel.querySelectorAll<HTMLInputElement>('[data-checklist-input]'));
+    const bar = panel.querySelector<HTMLElement>('[data-checklist-bar]');
+    const progress = panel.querySelector<HTMLElement>('[data-checklist-progress]');
+    const update = () => {
+      const checked = inputs.filter((input) => input.checked).length;
+      if (bar) bar.style.width = `${Math.round((checked / Math.max(inputs.length, 1)) * 100)}%`;
+      if (progress) progress.textContent = `${checked}/${inputs.length}`;
+    };
+    inputs.forEach((input) => input.addEventListener('change', update));
   });
 </script>

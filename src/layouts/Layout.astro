@@ -54,16 +54,9 @@ const localBusiness = {
   priceRange: '$$',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: company.address,
     postalCode: company.postalCode,
     addressLocality: company.city,
-    addressRegion: company.region,
-    addressCountry: company.country,
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: company.geo.latitude,
-    longitude: company.geo.longitude,
+    addressCountry: 'NL',
   },
   areaServed: locations.map((location) => location.name),
   openingHoursSpecification: openingSpecs,

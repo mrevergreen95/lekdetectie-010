@@ -10,6 +10,8 @@ export type Faq = {
 };
 
 export type PageContent = {
+  metaTitle?: string;
+  metaDescription?: string;
   sections: ContentSection[];
   faqs: Faq[];
 };

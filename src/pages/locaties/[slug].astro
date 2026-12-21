@@ -14,11 +14,14 @@ export function getStaticPaths() {
 const { location } = Astro.props;
 const content = locationContent[location.slug];
 const popularServices = services.filter((service) => ['algemene-waterlekkage', 'badkamerlekkage', 'daklekkages', 'verwarming-vloerverwarming', 'spouwmuurlekkage', 'gaslek-detectie'].includes(service.slug));
+
+const pageTitle = content.metaTitle ?? `Lekdetectie ${location.name} | ${companyName}`;
+const pageDescription = content.metaDescription ?? `Lekdetectie in ${location.name} zonder onnodig breekwerk. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport.`;
 ---
 
 <ServicePageLayout
-  title={`Lekdetectie ${location.name} | ${companyName}`}
-  description={`Lekdetectie in ${location.name} zonder onnodig breekwerk. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport.`}
+  title={pageTitle}
+  description={pageDescription}
   eyebrow="Werkgebied"
   h1={`Lekdetectie in ${location.name}`}
   intro={location.intro}

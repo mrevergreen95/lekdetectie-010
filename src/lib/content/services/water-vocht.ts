@@ -2,221 +2,314 @@ import type { PageContent } from '@/lib/content/types';
 
 export const waterVochtContent: Record<string, PageContent> = {
   'algemene-waterlekkage': {
+    metaTitle: 'Waterlekkage opsporen in Rotterdam | Lekdetectie 010',
+    metaDescription:
+      'Verborgen waterlekkage in woning, appartement of bedrijfspand? Lekdetectie 010 spoort het lek op met metingen, zonder slopen. Vraag vandaag uw onderzoek aan.',
     sections: [
       {
-        title: 'Waarom een waterlekkage vaak verborgen blijft',
+        title: 'Signalen van een verborgen waterlekkage',
         paragraphs: [
-          'Een waterlekkage laat zich niet altijd zien. Water zoekt zijn weg door leidingen, vloerconstructies en wanden, en komt pas aan het oppervlak als de schade al is ontstaan. Een muffe geur, een vloer die aanvoelt als natter dan normaal, of een waterrekening die zonder reden stijgt, zijn vaak de eerste signalen.',
-          'Juist daarom is het verstandig om niet meteen te gaan slopen. Zonder meting weet u niet waar het water vandaan komt, en de kans is groot dat er op de verkeerde plek wordt geopend. Wij zoeken eerst de bron, zodat herstel gericht kan gebeuren.',
+          'Een waterlekkage kondigt zich zelden luid aan. Vaak begint het met een muur die iets koeler aanvoelt, een plint die begint uit te zetten of een waterrekening die maandelijks meeschaart zonder dat u meer verbruikt. In appartementen ziet u het soms pas als de benedenbuur melding maakt van een vlek op zijn plafond.',
+          'Omdat leidingen achter wanden, in schachten en onder vloeren lopen, is het zichtbare spoor zelden de plek van het lek. Hoe langer u wacht, hoe verder het vocht in de constructie trekt en hoe groter de herstelkosten worden.',
         ],
       },
       {
-        title: 'Hoe wij een algemene lekkage opsporen',
+        title: 'Lek opsporen met metingen in plaats van slopen',
         paragraphs: [
-          'We combineren meerdere meetmethoden. Met een infraroodcamera zien we waar materiaal anders afkoelt, en met drukmeting op leidingen bevestigen we welke route het water neemt. Waar nodig gebruiken we traceergas of ultrasone meting om de exacte plek aan te wijzen.',
+          'Wij werken niet-destructief: eerst meten, dan pas beslissen. Met vochtmeting brengen we in kaart waar materialen natter zijn dan normaal, en met infrarood zien we temperatuurverschillen die het vochtpad verraden. Drukmeting op de leidingen toont of er water verloren gaat, en met traceergas of ultrasone meting wijzen we de exacte doorkomst aan.',
+          'Zo houdt u de afwerking van uw woning of pand intact en weet u vooraf precies waar een vakman moet werken. Dat scheelt breekwerk, herstel van tegels en stucwerk, en een hoop overlast.',
         ],
         bullets: [
           'Vochtmeting van vloeren, wanden en plafonds',
-          'Infraroodbeelden die temperatuurverschillen zichtbaar maken',
-          'Drukmeting op de watervoerende leidingen',
-          'Traceergas of ultrasone meting voor de exacte plek',
+          'Infraroodonderzoek van het vochtpad door de constructie',
+          'Drukmeting op de waterleidingen om verlies aan te tonen',
+          'Traceergas of ultrasone meting voor de exacte lekplek',
+        ],
+      },
+      {
+        title: 'Ook voor huurwoningen, VvE’s en bedrijfspanden',
+        paragraphs: [
+          'Bij lekkages tussen woningen of appartementen spelen vaak meerdere partijen: bewoner, verhuurder, VvE-beheerder en soms een onderhoudsbedrijf. Wij leggen onze bevindingen technisch vast, zodat iedereen met dezelfde feiten verder kan. Als beheerder kunt u met ons rapport gericht onderhoud aanbesteden in plaats van te gokken naar de oorzaak.',
+          'Voorbeeld: een beheerder van een portiekwoning meldde een nat plafond in de hal. Ons onderzoek wees niet de afvoer in de hal aan, maar een lekkende verbinding in de stijgleiding op de tweede verdieping. Eén gerichte reparatie loste het probleem voor de hele portiek op.',
         ],
       },
       {
         title: 'Wat u na het onderzoek ontvangt',
         paragraphs: [
-          'Na het onderzoek krijgt u een helder rapport met de bevindingen, de meetresultaten en een advies over de vervolgstap. Dit rapport kunt u gebruiken bij uw verzekeraar en bij een aannemer die het herstel uitvoert.',
+          'U ontvangt een helder rapport met de bevindingen, foto’s en meetresultaten, plus een advies voor de vervolgstap. Dat rapport is bruikbaar voor uw verzekeraar en voor de vakman die het herstel uitvoert. Of de schade wordt vergoed, hangt af van uw polis en de afspraken met uw verzekeraar.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Hoe weet ik of ik een waterlekkage heb?',
-        answer: 'Let op vlekken die groter worden, een muffe geur, golvend laminaat of een waterrekening die omhoog gaat zonder duidelijke oorzaak. Bij twijfel geeft een meting de snelste zekerheid.',
+        question: 'Waarvoor gebruik ik het lekdetectierapport?',
+        answer:
+          'Het rapport beschrijft de bron van de lekkage, de gevolgde route van het water en het geadviseerde herstel. U kunt het overhandigen aan uw verzekeraar, aannemer of onderhoudsbedrijf. Of de schade wordt vergoed, hangt af van uw polis.',
       },
       {
-        question: 'Moet de vloer of muur eerst open?',
-        answer: 'Nee. Wij zoeken de lekkage met niet-destructieve technieken. Pas wanneer de bron bekend is, bepalen we samen of en waar herstel nodig is.',
+        question: 'Kunnen jullie ook onderzoeken als de lekkage tussen twee woningen zit?',
+        answer:
+          'Ja. Dan onderzoeken wij vanuit meerdere ruimtes en zo nodig bij beide betrokken woningen, zodat duidelijk wordt vanaf welke zijde het water komt. De bevindingen leggen we vast in een rapport dat alle partijen kunnen gebruiken.',
       },
       {
-        question: 'Hoe snel kunnen jullie komen?',
-        answer: 'Wij proberen snel ter plaatse te zijn, vaak binnen 24 uur nadat u contact opneemt. Bij een actief lek adviseren wij de watertoevoer af te sluiten totdat wij er zijn.',
+        question: 'Moeten wanden of vloeren open voor het onderzoek?',
+        answer:
+          'Nee, ons onderzoek is niet-destructief. We werken met vochtmeting, infrarood, drukmeting en aanvullende technieken. Pas als de bron bekend is, bepaalt u samen met de vakman of en waar er geopend wordt voor herstel.',
+      },
+      {
+        question: 'Hoe snel kunnen jullie ter plaatse zijn in Rotterdam?',
+        answer:
+          'In de meeste gevallen staan wij binnen 24 uur na uw melding bij u op de stoep. Bij een actief lek adviseren we de watertoevoer dicht te zetten tot wij de bron hebben vastgesteld.',
       },
     ],
   },
 
   badkamerlekkage: {
+    metaTitle: 'Badkamerlekkage laten onderzoeken | Lekdetectie 010',
+    metaDescription:
+      'Vocht bij de benedenburen of een lekkage na het douchen? Lekdetectie 010 onderzoekt badkamer, afvoer en waterleiding zonder slopen. Plan uw onderzoek meteen in.',
     sections: [
       {
-        title: 'Waar badkamerlekkages meestal ontstaan',
+        title: 'Vocht bij de benedenburen na het douchen',
         paragraphs: [
-          'Een badkamer is een van de zwaarst belaste ruimtes in de woning. Dagelijks water, warmte en vochtige lucht zetten afdichtingen, kitnaden en aansluitingen onder druk. Na verloop van tijd ontstaan haarscheurtjes of laat een afdichting los, vaak zonder dat dit meteen zichtbaar is.',
-          'De meest voorkomende oorzaken zijn een lekkende douchekop of -slang, versleten kitnaden rond bad of douchebak, een lekkende aansluiting bij de kraan en een gebrek aan afdichting bij het afvoerputje. Ook de overgang van vloer naar muur is een kwetsbaar punt.',
+          'Een klassiek tafereel in Rotterdam appartementsgebouwen: kort na het douchen verschijnt er een gele rand op het plafond van de benedenwoning, die na een paar dagen droogt en dan weer terugkomt. Dat patroon wijst vaak op een lekkage die alleen onder belasting optreedt, bijvoorbeeld bij het afvoeren van douchewater of een afdichting die bij vochtige warmte het begeeft.',
+          'Voor de bovenbewoner is dat lastig: er is geen zichtbaar lek in de eigen badkamer, maar de relatie met de onderbuur staat op spanningsstand. Een objectief onderzoek neemt de discussie weg en vervangt vermoedens door meetresultaten.',
         ],
       },
       {
-        title: 'Zo vinden wij de bron zonder de tegels te slopen',
+        title: 'Aansluitingen sanitair en de vloer als zwakke plek',
         paragraphs: [
-          'We beginnen bij de meest waarschijnlijke plekken en werken systematisch door. Door drukproeven te combineren met een infraroodbeeld van het hele badkamervlak zien we of het water uit de leiding of uit de constructie komt. Pas als de bron bekend is, bespreken we of en waar openen noodzakelijk is.',
+          'De meeste badkamerlekkages ontstaan niet door het tegelwerk zelf, maar op de overgangen: de kitrand tussen douchebak en tegel, de aansluiting van de sifon, de doorvoer van de kraan in de wand of de overgang van vloer naar muur. Water vindt daar een weg langs de tegelondergrond en loopt via de vloerconstructie richting het plafond eronder.',
+          'Ook de waterleiding achter de wand kan de boosdoener zijn, bijvoorbeeld bij een verbinding die na jaren loslaat. Daarom meten wij nooit alleen de tegels, maar het complete systeem.',
+        ],
+      },
+      {
+        title: 'Onderzoek van afvoer en waterleiding zonder slopen',
+        paragraphs: [
+          'Wij combineren vochtmeting van tegelwerk en vloer met een infraroodbeeld van de hele badkamer, zodat we zien waar het vocht zich verzamelt en in welke richting het wegstroomt. Een drukproef op de watervoerende leidingen toont of de leiding lekt, en de afvoer nemen we mee in de controle. U krijgt daarna een rapport met bevindingen en advies.',
         ],
         bullets: [
-          'Vochtmeting van tegelwand en vloerverharding',
-          'Drukproef op de watervoerende leidingen',
-          'Infraroodbeeld van de volledige badkamer',
-          'Controle van kitnaden en de afvoer',
+          'Vochtmeting van tegelwand, douchevloer en plafond eronder',
+          'Infraroodonderzoek van het vochtpatroon bij belasting',
+          'Drukproef op de waterleidingen achter de wand',
+          'Controle van kitnaden, sifon en afvoeraansluitingen',
         ],
       },
       {
-        title: 'Herstel met een gerichte aanpak',
+        title: 'Afstemming tussen bewoners en vastlegging van bevindingen',
         paragraphs: [
-          'Met het rapport in de hand kunt u gericht een vakman inschakelen. Dat voorkomt dat er onnodig tegels worden verwijderd en dat de schade door langdurig vocht verder toeneemt.',
+          'Als boven- en benedenbewoner er samen voor kiezen, bespreken wij de bevindingen met beide partijen of met de betrokken beheerder. Het rapport legt technisch vast waar de lekkage zit, zodat duidelijk is of de reparatie in de badkamer boven, in de vloerconstructie of ergens anders moet gebeuren.',
+          'Dat voorkomt dat er aan beide kanten tegelijk wordt gesloopt terwijl de bron elders ligt. Het rapport is bruikbaar voor de verzekeraar van zowel de boven- als de benedenbewoner; de vergoeding hangt af van de polis van ieders verzekering.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Kan een kleine lekkage in de badkamer toch veel schade geven?',
-        answer: 'Ja. Water dat achter tegels of onder een vloer blijft staan, kan houten onderconstructies, isolatie en het stucwerk van de buren aantasten. Vroeg vaststellen van de bron beperkt de kosten aanzienlijk.',
+        question: 'De vlek op het plafond beneden komt alleen na het douchen. Is de badkamer dan zeker de bron?',
+        answer:
+          'Dat is een sterke aanwijzing, maar niet altijd bewezen. Soms loopt het water via een afvoer in een andere ruimte of via een leiding tussen de verdiepingen. Met meting en belasting van de installatie stellen we dat vast.',
       },
       {
-        question: 'Is een badkamerlekkage altijd zichtbaar?',
-        answer: 'Nee. Veel lekkages zitten achter de tegels of onder de vloer. Vochtplekken, een muffe lucht of loszittende tegels zijn vaak de eerste tekenen.',
+        question: 'Kunnen jullie onderzoek doen als de badkamer in gebruik blijft?',
+        answer:
+          'Ja, in de meeste gevallen wel. Vaak vragen we u het douchen even uit te stellen of juist gericht te testen, zodat we het vochtpatroon onder belasting kunnen meten. Het onderzoek zelf beschadigt uw badkamer niet.',
       },
       {
-        question: 'Controleren jullie ook de afvoer?',
-        answer: 'Ja. De afvoer en het sifon nemen wij mee in het onderzoek, omdat een lekkende afvoer soms samenvalt met een lekkage in de badkamer.',
+        question: 'Ik huur de woning. Kan ik jullie inschakelen?',
+        answer:
+          'Ja, als huurder kunt u ons inschakelen, maar het is verstandig eerst uw verhuurder of beheerder te informeren. Het rapport kunt u aan die partij overhandigen, zodat de reparatie gericht kan worden ingepland.',
+      },
+      {
+        question: 'Moeten er tegels uit voor het onderzoek?',
+        answer:
+          'Nee. Wij werken niet-destructief met vochtmeting, infrarood en drukproeven. Alleen voor het uiteindelijke herstel kan de vakman op de aangewezen plek gericht te werk gaan.',
       },
     ],
   },
 
   'kelders-zwembaden': {
+    metaTitle: 'Lek in kelder of zwembad opsporen | Lekdetectie 010',
+    metaDescription:
+      'Vochtige kelder of een zwembad dat water verliest? Lekdetectie 010 lokaliseert het lek met metingen, zonder grof breekwerk. Vraag vandaag een onderzoek in Rotterdam aan.',
     sections: [
       {
-        title: 'Vochtige kelders: oorzaken en gevolgen',
+        title: 'Vocht in de kelder: van binnen of van buiten',
         paragraphs: [
-          'Een vochtige kelder is meer dan een vervelende geur. Vocht in kelderwanden en -vloeren kan schimmel veroorzaken, de isolatie aantasten en de opslagruimte onbruikbaar maken. Het water komt vaak van buitenaf, via scheuren in de wand, een verstopte drainage of een slecht afgedichte kelderbodem.',
-          'Ook een lekkende leiding of afvoer binnen de kelder kan vochtproblemen geven die op een doorlekkende buitenwand lijken. Een precieze meting voorkomt dat u kostbare werkzaamheden laat uitvoeren aan de verkeerde oorzaak.',
+          'Bij een kelder is de eerste vraag altijd: komt het water van buiten door de wand, of van binnen uit een leiding of afvoer die in de keldervloer of -wand zit? Het verschil bepaalt het herstel volledig. Buitenkant betekent vaak afdichten of drainage aanpakken; binnenkant betekent een leiding repareren die soms kilometers ver van het zichtbare vocht zit.',
+          'Wij scheiden die oorzaken met metingen: vochtmeting op de wanden en de vloer, infrarood om temperatuurverschillen zichtbaar te maken en waar nodig drukmeting op de installaties die in de kelder lopen. Zo weet u of u de aannemer voor de wand of de loodgieter voor de leiding nodig heeft.',
         ],
       },
       {
-        title: 'Zwembaden: waar het water verdwijnt',
+        title: 'Kelders van bedrijfspanden en woongebouwen',
         paragraphs: [
-          'Een lekkend zwembad verliest vaak meer water dan u denkt, en het is lastig te zien waar het wegloopt. Een waterverlies van enkele centimeters per dag kan al op een lek wijzen. Mogelijke bronnen zijn scheuren in het bassin, lekkende leidingen in de grond of de aansluitingen van filter en skimmer.',
+          'In kelders van flats, parkeergarages en bedrijfspanden ligt de oorzaak vaak in gezamenlijke installaties: stijgleidingen, collectieve afvoeren of brandklepleidingen die door de kelder lopen. Voor een VvE of beheerder is het belangrijk om te weten of het probleem in het gemeenschappelijke deel zit of in een afzonderlijke unit.',
+          'Ons rapport geeft die uitsplitsing, zodat de kosten op de juiste plek terechtkomen en het herstel door de juiste partij wordt ingepland. U krijgt een technisch overzicht van de bevindingen, bruikbaar voor de verzamelende partij of het bestuur.',
+        ],
+      },
+      {
+        title: 'Zwembaden: waterverlies achterhalen zonder gokken',
+        paragraphs: [
+          'Een zwembad dat water verliest, vraagt om een systematische aanpak. Eerst meten we het verlies over een aantal dagen, zodat u weet of er daadwerkelijk sprake is van een lek in plaats van verdamping. Daarna onderzoeken we de meest waarschijnlijke bronnen: het bassin zelf, de leidingen naar filter en pomp, de skimmeraansluitingen en de verlichtingsdoorvoeren.',
         ],
         bullets: [
-          'Verliesmeting over meerdere dagen',
-          'Drukproef op de leidingen naar en van het bassin',
-          'Controle van de aansluitingen bij filter en skimmer',
-          'Geluidsmeting op ondergrondse leidingen',
+          'Verliesmeting over meerdere dagen om het lek te bevestigen',
+          'Drukproef op de leidingen van en naar het bassin',
+          'Controle van skimmer, terugspoelaansluiting en doorvoeren',
+          'Akoestische meting op ondergrondse leidingroutes',
         ],
       },
       {
-        title: 'Onze aanpak',
+        title: 'Herstelplan op basis van meetresultaten',
         paragraphs: [
-          'We zoeken het lek zonder de vloer of het bassin onnodig te beschadigen. Het resultaat is een rapport dat laat zien waar het water binnenkomt of wegloopt, zodat u weet welke herstelmethode het beste past.',
+          'Na het onderzoek ontvangt u een rapport met de bevindingen, foto’s en een advies over de herstelmethode. Voor een kelder betekent dat vaak een gericht advies over afdichten of een leiding herstellen; voor een zwembad een aanwijzing van de exacte lekplek. Dat rapport is bruikbaar voor uw verzekeraar en voor de aannemer of zwembadmonteur die het werk uitvoert.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Hoe weet ik of mijn kelder lekt of alleen vochtig is?',
-        answer: 'Een lekkende kelder laat vaak water zien na regen, terwijl een vochtige kelder vooral een muffe lucht en vlekken geeft. Een vochtmeting geeft duidelijkheid.',
+        question: 'Hoe weet ik of het vocht in mijn kelder van buiten of van binnen komt?',
+        answer:
+          'Dat verschil is met het blote oog nauwelijks te zien. Met vochtmeting, infrarood en eventueel drukmeting op de installaties scheiden wij de oorzaken. Alleen zo weet u of de wand of de leiding aangepakt moet worden.',
       },
       {
-        question: 'Lekt mijn zwembad of verdampt het water?',
-        answer: 'Verdamping speelt mee, maar een vast verlies van meerdere centimeters per week wijst meestal op een lek. Een verliesmeting over enkele dagen geeft uitsluitsel.',
+        question: 'Lekt mijn zwembad of verdampt het water gewoon?',
+        answer:
+          'Verdamping is vooral afhankelijk van temperatuur en gebruik. Als het waterpeil over meerdere dagen blijft dalen, ook buiten de zonnigste periodes, is een lek waarschijnlijk. Een verliesmeting over enkele dagen geeft daar duidelijkheid over.',
       },
       {
-        question: 'Moet de grond worden opgegraven?',
-        answer: 'Niet altijd. Met meetapparatuur bepalen wij eerst de waarschijnlijke route van het water, zodat graafwerk alleen plaatsvindt waar het echt nodig is.',
+        question: 'Moet er voor het onderzoek gegraven of gebroken worden?',
+        answer:
+          'Nee, ons onderzoek zelf is niet-destructief. Wij bepalen eerst de locatie van het lek met metingen. Graafwerk of breekwerk gebeurt pas daarna, op de plek die het rapport aanwijst.',
+      },
+      {
+        question: 'Kunnen jullie ook kelders van bedrijfspanden en garages onderzoeken?',
+        answer:
+          'Ja. Ook bij grotere volumes en gemeenschappelijke installaties werken wij met dezelfde methoden. Het rapport maakt onderscheid tussen gemeenschappelijke delen en afzonderlijke units, wat handig is voor beheer en kostenverdeling.',
       },
     ],
   },
 
   spouwmuurlekkage: {
+    metaTitle: 'Spouwmuurlekkage laten opsporen | Lekdetectie 010',
+    metaDescription:
+      'Vochtplekken op de binnenmuur na regen, mogelijk door de spouw? Lekdetectie 010 spoort de spouwmuurlekkage op zonder de gevel te slopen. Bel of mail ons vandaag.',
     sections: [
       {
-        title: 'Vocht in de spouwmuur',
+        title: 'Vochtige plekken aan de binnenmuur na regen',
         paragraphs: [
-          'De spouwmuur is de ruimte tussen het binnen- en buitenblad van een gevel. Die ruimte is bedoeld om vocht af te voeren. Wanneer de spouw verstopt raakt of isolatie vocht vasthoudt, kan het water juist blijven staan. Een spouwmuurlekkage verraadt zich vaak door vochtvlekken op de binnenmuur, schimmel in de hoeken of afbladderende verf, vooral na regenachtige periodes.',
-          'Het lastige is dat het water vaak ver van de werkelijke oorzaak zichtbaar wordt. Een scheur in het voegwerk hoog in de gevel kan pas op de eerste verdieping als vlek verschijnen.',
+          'Als er na een regenbui vochtplekken op de binnenmuur verschijnen die daarna weer drogen, denkt u snel aan een lekkend dak of een oude kitrand. Vaak zit het probleem in de spouw: de holte tussen binnen- en buitenblad van de gevel. Door een scheur in het voegwerk, een verouderde aansluiting of een verstopte vochtregulatie loopt het water van buiten naar binnen en blijft het daar hangen.',
+          'Zeker bij oudere Rotterdamse woningen en portiekflats is de spouw vaak het missende schakel in het vochtverhaal. Het water zakt daar langs isolatiemateriaal of muurankers en verschijnt soms een of twee verdiepingen lager dan het instrompunt.',
         ],
       },
       {
-        title: 'Infrarood als eerste stap',
+        title: 'Onderzoek van gevel en spouw zonder slopen',
         paragraphs: [
-          'Met een infraroodcamera zien we temperatuurverschillen in de gevel en de binnenmuur. Vochtige plekken koelen anders af dan droge delen, waardoor de route van het water zichtbaar wordt. Zo krijgen wij een goed beeld zonder de gevel te slopen. Daarna controleren we de vermoedelijke instroompunten, zoals voegen, aansluitingen bij kozijnen en dakranden.',
+          'Wij brengen de vochtsituatie van gevel en binnenmuur in kaart met infrarood en vochtmeting. Vochtige plekken koelen anders af dan droge delen, waardoor de route van het water zichtbaar wordt in het warmtebeeld. Daarna controleren we gericht de vermoedelijke instroompunten: voegen, kozijnaansluitingen, dakrand en doorvoeren van kabels of afvoeren.',
         ],
         bullets: [
-          'Infraroodbeelden van gevel en binnenmuur',
-          'Vochtmeting op de binnenmuur',
-          'Controle van voegen en aansluitingen',
-          'Advies over het juiste type herstel',
+          'Infraroodonderzoek van gevel en binnenmuur',
+          'Vochtmeting op verschillende hoogten en posities',
+          'Controle van voegwerk, kozijnaansluitingen en dakrand',
+          'Advies over gericht herstel in plaats van de hele gevel',
         ],
       },
       {
-        title: 'Wat dit voor u betekent',
+        title: 'Belangrijk voor appartementen en meergezinsgebouwen',
         paragraphs: [
-          'U weet waar het vocht vandaan komt en welke herstelmethode logisch is. Als het probleem op een beperkt punt zit, hoeft niet de hele gevel te worden aangepakt. Zo kunt u de kosten beter inschatten.',
+          'In een appartementengebouw kan een spouwmuurlekkage meerdere units raken, terwijl de oorzaak op één plek hoog in de gevel zit. Voor een VvE of beheerder is het dan belangrijk om te weten of er sprake is van een gemeenschappelijk probleem of van een lokaal gebrek aan één woning.',
+          'Ons rapport maakt die onderverdeling duidelijk met meetpunten per unit en per verdieping. Daarmee kan de vereniging of beheerder onderhoud gericht aanbesteden en kunnen bewoners inzien waar hun eigen herstel begint en eindigt.',
+        ],
+      },
+      {
+        title: 'Van bevindingen naar gericht herstel',
+        paragraphs: [
+          'Met het rapport weet u of alleen de bovenste meters voegwerk aangepakt moeten worden of dat de aansluitingen bij kozijnen en dakrand de boosdoener zijn. Dat maakt het herstel betaalbaarder en beperkt de overlast aan de buitenzijde. Het rapport is bruikbaar voor uw verzekeraar en voor de aannemer of voeger die u inschakelt.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Is spouwmuurisolatie de oorzaak van vocht?',
-        answer: 'Niet automatisch. Isolatie kan vocht vasthouden wanneer de spouw verstopt of beschadigd is, maar meestal komt het water via een zwakke plek in de gevel binnen.',
+        question: 'Kan spouwmuurisolatie de oorzaak zijn van het vocht?',
+        answer:
+          'Niet automatisch. Isolatie kan vocht vasthouden wanneer de spouw verstopt of beschadigd is, maar meestal komt het water binnen via een zwakke plek in het buitenblad. Het onderzoek laat zien waar dat instrompunt zit.',
       },
       {
-        question: 'Kan ik zelf zien waar het vocht binnenkomt?',
-        answer: 'Vaak niet. Water zoekt een eigen weg door de muur. Een infraroodonderzoek laat zien wat het oog niet ziet.',
+        question: 'Zit het lek altijd precies achter de vochtplek?',
+        answer:
+          'Zelden. Water in de spouw zakt eerst naar beneden en komt pas lager door het binnenblad naar buiten. Daarom meten wij over de volle hoogte van de gevel en kijken we ook hoger dan de zichtbare plek.',
       },
       {
-        question: 'Hoe lang duurt een onderzoek aan de spouwmuur?',
-        answer: 'Dat hangt af van de omvang van de gevel. Na de meting ontvangt u het rapport met de bevindingen en het advies.',
+        question: 'Is onderzoek ook zinvol als het vocht maar af en toe verschijnt?',
+        answer:
+          'Ja, juist dan. Een spouwmuurlekkage die alleen bij slagregen verschijnt, kan op termijn schimmel en schade aan isolatie geven. Vroeg vaststellen van het instrompunt beperkt het herstel.',
+      },
+      {
+        question: 'Kan ik als huurder of bewoner van een flat jullie inschakelen?',
+        answer:
+          'Ja, al is het verstandig om de beheerder of vereniging te informeren. Bij een gemeenschappelijke gevel kan het rapport helpen bij de afstemming over onderhoud aan de buitenkant van het gebouw.',
       },
     ],
   },
 
   'muren-plafonds': {
+    metaTitle: 'Lek van bovenburen in muur of plafond | Lekdetectie 010',
+    metaDescription:
+      'Vochtplekken op uw plafond terwijl er boven u een woning zit? Lekdetectie 010 spoort de lekkage vanuit de bovenliggende woning op. Plan vandaag uw onderzoek in.',
     sections: [
       {
-        title: 'Vlekken op muren en plafonds',
+        title: 'Vochtplekken op het plafond vanuit de bovenliggende woning',
         paragraphs: [
-          'Een bruine vlek, afbladderend stucwerk of een gele schaduw op het plafond is vaak het eerste zichtbare signaal van een lek. De vlek zit echter zelden precies op de plek van het lek. Water volgt de zwaartekracht en de weg van de minste weerstand, waardoor het vocht pas ver van de bron aan het oppervlak verschijnt.',
-          'Ook schimmel in hoeken, koude plekken en een muffe geur kunnen wijzen op vocht achter de afwerking. Wie wacht, riskeert verdere schade aan stucwerk, behang en houtwerk.',
+          'Wanneer er boven uw plafond een andere woning zit, begint de zoektocht naar het lek bij de buren. Het water kan komen uit de badkamer, de keuken, de cv-opstelling of een leiding tussen de verdiepingen. Voor de bewoner beneden is dat moeilijk in te schatten, en de bovenbuur ziet vaak zelf niets.',
+          'Een objectief onderzoek neemt die onzekerheid weg. Wij meten aan beide kanten van de vloerconstructie en stellen vast of het vocht daadwerkelijk vanuit boven komt of dat de bron in uw eigen vloer of leidingwerk zit. Dat voorkomt discussie en richt de herstelwerkzaamheden op de juiste woning.',
         ],
       },
       {
-        title: 'Zo traceren wij de bron',
+        title: 'Water tussen verdiepingen: vochttransport door de vloerconstructie',
         paragraphs: [
-          'We kijken eerst naar wat er boven de vlek zit: leidingen, de dakconstructie of een afvoer. Daarna volgen we de route van het water met meetapparatuur. Door het vocht in kaart te brengen zien we of het lek op een bepaalde verdieping, in een leiding of op het dak zit.',
+          'Vocht verspreidt zich door een vloerconstructie op manieren die u niet ziet. In een houten vloer loopt het water langs balken en gaatjes naar de randen; in een betonnen vloer verspreidt het zich langs wapening en vlakken zich uit over een breder plafondvlak. Daardoor zit een vochtplek op uw plafond vaak ver van de plek waar het water naar beneden zakt.',
+          'Daarom meten wij niet alleen op de plek van de vlek, maar over het hele vlak en op meerdere hoogten. Zo krijgen we het vochtpatroon in beeld en kunnen we terugrekenen naar de instroomplek boven of naast de vlek.',
+        ],
+      },
+      {
+        title: 'Onderzoek vanuit meerdere ruimtes tegelijk',
+        paragraphs: [
+          'Bij een vermoedelijke lekkage vanuit boven onderzoeken wij vanuit meerdere ruimtes: uw plafond en muur, de vloer en wanden van de bovenwoning en zo nodig de schacht of de kruipruimte tussen de verdiepingen. Door de metingen aan elkaar te koppelen zien we of het water uit de leiding, de afvoer of de constructie komt.',
         ],
         bullets: [
-          'Vochtmeting op wand en plafond',
-          'Infraroodbeeld van het volledige oppervlak',
-          'Controle van bovenliggende leidingen en dakdoorvoeren',
-          'Analyse van de route die het water aflegt',
+          'Vochtmeting op plafond en muren in de benedenwoning',
+          'Vochtmeting en infrarood op de vloer van de bovenwoning',
+          'Drukmeting op de leidingen in de bovenwoning',
+          'Route-analyse van het water door de vloerconstructie',
         ],
       },
       {
-        title: 'Wat u daarna kunt doen',
+        title: 'Technische vastlegging voor buren, VvE en verzekeraar',
         paragraphs: [
-          'Met de bevindingen in het rapport kunt u het stucwerk of de verf pas vernieuwen als de bron is verholpen. Zo voorkomt u dat dezelfde vlek na enkele weken terugkomt.',
+          'U ontvangt een rapport waarin de bevindingen technisch zijn vastgelegd, met foto’s en meetresultaten per ruimte. Dat document is bruikbaar voor de verzekeraar van zowel de beneden- als de bovenbewoner, voor de beheerder of vereniging en voor de vakman die het herstel uitvoert. De hoogte van een eventuele vergoeding hangt af van uw polis.',
+          'Voorbeeld: een bewoner op de begane grond meldde een groeiende vlek op het plafond van de woonkamer. Ons onderzoek toonde aan dat het water niet uit de badkamer boven kwam, maar uit een lekkende verbinding in de leidingkoker naast de schouw. Eén aansluiting vervangen was genoeg, en de vlek kon pas na het herstel worden bijgewerkt.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Waarom zit de vlek niet op de plek van het lek?',
-        answer: 'Water verspreidt zich door de constructie en komt pas aan de oppervlakte waar het materiaal dat toelaat. De bron ligt daarom vaak hoger of verder weg.',
+        question: 'De vlek op mijn plafond groeit steeds. Moet ik de bovenbuur hierbij betrekken?',
+        answer:
+          'Ja, dat is verstandig zodra er een vermoeden bestaat dat het water van boven komt. Met een objectief rapport kunnen jullie samen inzien waar de lekkage zit. Dat voorkomt dat partijen aan beide kanten tegelijk gaan slopen.',
       },
       {
-        question: 'Kan ik het stucwerk gewoon overschilderen?',
-        answer: 'Dat is zelden verstandig. Zolang het vocht er nog is, komt de vlek terug. Wij adviseren eerst de bron te verhelpen.',
+        question: 'Kunnen jullie meten als de bovenwoning niet toegankelijk is?',
+        answer:
+          'In veel gevallen kunnen we al veel vaststellen vanuit uw eigen woning, aan de hand van het vochtpatroon en de constructie. Voor een volledige beoordeling van leidingen en installaties boven is toegang tot die woning echter wel nodig.',
       },
       {
-        question: 'Is een vlek altijd een lekkage?',
-        answer: 'Niet altijd. Condensatie, slechte ventilatie of een koudebrug kunnen ook vlekken geven. Met een meting onderscheiden wij de verschillende oorzaken.',
+        question: 'Is een vochtplek op het plafond altijd een lekkage van boven?',
+        answer:
+          'Niet altijd. Ook condens, een koudebrug of een lekkage in uw eigen leidingwerk kan hetzelfde beeld geven. Met metingen aan beide kanten van de vloer onderscheiden wij de oorzaken.',
+      },
+      {
+        question: 'Mag ik het plafond overschilderen zodra het gedroogd is?',
+        answer:
+          'Pas nadat de bron is verholpen. Droogt de vlek en overschildert u, dan komt dezelfde plek vaak terug als het water weer stijgt. Herstel de afwerking dus pas na het herstel van de lekkage zelf.',
       },
     ],
   },

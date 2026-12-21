@@ -1,17 +1,16 @@
 ---
 import Icon from '@/components/Icon.astro';
-import { company, insuranceNote } from '@/lib/data';
 
 const methods = [
-  { name: 'Akoestisch', icon: 'waves', desc: 'Luistert naar het lekgeluid in leidingen en wanden.' },
-  { name: 'Drukproef', icon: 'gauge', desc: 'Test leidingen onder druk om het verliespunt te vinden.' },
-  { name: 'Endoscopie / Camera', icon: 'camera', desc: 'Kijkt via een kleine camera door kanalen en holle ruimtes.' },
-  { name: 'Infrarood', icon: 'thermometer', desc: 'Maakt temperatuurverschillen zichtbaar die lekkages verraden.' },
-  { name: 'Kleurstof', icon: 'droplet', desc: 'Kleurt het water zodat de route zichtbaar wordt.' },
-  { name: 'Rookproef', icon: 'wind', desc: 'Brengt rook in het systeem om kleine lekken te vinden.' },
-  { name: 'Traceergas', icon: 'search', desc: 'Volgt een spoor van gas om lekkende plekken te lokaliseren.' },
-  { name: 'Ultrasoon', icon: 'zap', desc: 'Detecteert geluid van ontsnappend water of gas.' },
-  { name: 'Vochtmeting', icon: 'droplet', desc: 'Meet vochtgehalte in muren, vloeren en plafonds.' },
+  { name: 'Akoestisch', icon: 'waves', desc: 'Vangt het geluid op dat ontsnappend water in leidingen en wanden maakt.' },
+  { name: 'Drukproef', icon: 'gauge', desc: 'Zet leidingen onder druk om waterverlies en het verliespunt aan te tonen.' },
+  { name: 'Endoscopie / Camera', icon: 'camera', desc: 'Kijkt via een dunne camera in schachten, kanalen en holle ruimtes.' },
+  { name: 'Infrarood', icon: 'thermometer', desc: 'Maakt temperatuurverschillen zichtbaar die vocht in de constructie verraden.' },
+  { name: 'Kleurstof', icon: 'droplet', desc: 'Markeert het water zodat de route door afvoeren en constructie zichtbaar wordt.' },
+  { name: 'Rookproef', icon: 'wind', desc: 'Brengt rook in het leidingstelsel om kleine lekkages te lokaliseren.' },
+  { name: 'Traceergas', icon: 'search', desc: 'Volgt een spoor van gas door leidingen om het lek aan te wijzen, ook onder vloeren.' },
+  { name: 'Ultrasoon', icon: 'zap', desc: 'Registreert de hoogfrequente tonen van water of gas dat ontsnapt.' },
+  { name: 'Vochtmeting', icon: 'droplet', desc: 'Brengt het vochtgehalte in muren, vloeren en plafonds in kaart.' },
 ];
 ---
 
@@ -19,8 +18,8 @@ const methods = [
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto mb-12 max-w-2xl text-center">
       <span class="mb-4 inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">Detectiemethoden</span>
-      <h2 class="text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Non-destructief de bron vinden</h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij kiezen per situatie de methode die het snelst en met de minste schade de oorzaak aanwijst.</p>
+      <h2 class="text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Elke lekkage vraagt zijn eigen meetmethode</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">Een lekkage tussen appartementen vraagt andere apparatuur dan een lek onder de vloer. Wij kiezen per situatie de methode die de bron het snelst aanwijst.</p>
     </div>
 
     <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
