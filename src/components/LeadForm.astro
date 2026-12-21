@@ -411,18 +411,6 @@ const labelClass = 'text-sm font-semibold text-ink';
 
     <!-- Stap 4: Contact -->
     <form class="hidden flex-col gap-4" data-step="contact" novalidate>
-      <div class="hidden flex-col gap-2 rounded-xl border-2 border-error/30 bg-error-tint p-4" data-active-leak>
-        <span class="text-sm font-extrabold text-ink">Actieve lekkage?</span>
-        <span class="text-sm leading-relaxed text-ink-muted">Neem direct telefonisch contact met ons op.</span>
-        <a
-          href={company.phoneLink}
-          class="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-error px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-        >
-          <Icon name="phone" class="h-4 w-4" />
-          Bel direct
-        </a>
-      </div>
-
       <div>
         <h2 class="text-xl font-extrabold leading-tight text-ink">Hoe kunnen we u bereiken?</h2>
         <p class="mt-1 text-sm text-ink-muted">Een specialist neemt contact met u op om uw situatie en de beschikbaarheid te bespreken.</p>
@@ -752,7 +740,6 @@ const labelClass = 'text-sm font-semibold text-ink';
     const urgencyGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-urgency-group]'));
     const huurNotice = root.querySelector<HTMLElement>('[data-huur-notice]');
     const preselectBanner = root.querySelector<HTMLElement>('[data-preselect-banner]');
-    const activeLeakBlock = root.querySelector<HTMLElement>('[data-active-leak]');
     const extraToggle = root.querySelector<HTMLButtonElement>('[data-extra-toggle]');
     const extraPanel = root.querySelector<HTMLElement>('[data-extra]');
     const extraChevron = root.querySelector<SVGElement>('[data-extra-chevron]');
@@ -822,16 +809,12 @@ const labelClass = 'text-sm font-semibold text-ink';
       if (name === 'probleem') highlightCurrentProblem();
       if (name === 'urgentie') updateUrgencyView();
       if (name === 'contact') {
-        const isLeak = isUrgentLeak(answers.urgentie);
-        activeLeakBlock?.classList.toggle('hidden', !isLeak);
         updateSummary();
       }
       scrollToForm();
     };
 
     const updateSummary = () => {
-      const isLeak = isUrgentLeak(answers.urgentie);
-      activeLeakBlock?.classList.toggle('hidden', !isLeak);
     };
 
     const showError = (message: string) => {
