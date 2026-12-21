@@ -42,3 +42,27 @@ import { company } from '@/lib/data';
     }
   }
 </style>
+
+<script>
+  import { company } from '@/lib/data';
+  import { sendLead } from '@/lib/lead';
+
+  let callTrackTimeout: number | undefined;
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const callTrigger = target.closest<HTMLElement>('a[href^="tel:"], button[onclick*="tel:"]');
+    if (!callTrigger) return;
+    if (callTrackTimeout) return;
+    callTrackTimeout = window.setTimeout(() => { callTrackTimeout = undefined; }, 5000);
+
+    sendLead({
+      leadType: 'voice_ai',
+      fields: {
+        naam: 'Telefonische Oproep (Klik)',
+        telefoon: company.phone,
+        omschrijving: `Gebeld vanaf pagina: ${window.location.pathname}`,
+      },
+    }).catch(() => undefined);
+  });
+</script>
