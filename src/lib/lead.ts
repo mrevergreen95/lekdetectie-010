@@ -7,12 +7,17 @@ type SendLeadInput = {
   fields: LeadFields;
   answers?: LeadFields;
   photos?: string[];
+  leadId?: string;
 };
 
-export async function sendLead({ leadType, fields, answers = {}, photos = [] }: SendLeadInput): Promise<void> {
+export function generateLeadId(prefix = 'lead'): string {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+}
+
+export async function sendLead({ leadType, fields, answers = {}, photos = [], leadId }: SendLeadInput): Promise<void> {
   const payload = {
     ...fields,
-    lead_id: `lead_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+    lead_id: leadId ?? generateLeadId(),
     submitted_at: new Date().toISOString(),
     lead_type: leadType,
     client_id: company.clientId,
@@ -32,6 +37,7 @@ export async function sendLead({ leadType, fields, answers = {}, photos = [] }: 
 
   const response = await fetch(company.webhook, {
     method: 'POST',
+    signal: leadType === 'whatsapp' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });

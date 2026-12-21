@@ -17,5 +17,9 @@ export function readStoredContact(): StoredContact {
 }
 
 export function writeStoredContact(contact: StoredContact) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readStoredContact(), ...contact }));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readStoredContact(), ...contact }));
+  } catch {
+    // Contact caching is optional, independent of delivery.
+  }
 }
